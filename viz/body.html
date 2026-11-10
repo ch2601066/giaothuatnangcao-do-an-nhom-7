@@ -1,0 +1,115 @@
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Phân tích và đánh giá thuật toán nâng cao · Đồ án nhóm 7</div>
+    <h1>Tìm đoạn văn liên quan cho chatbot: vét cạn và IVF</h1>
+    <p class="lede">Chatbot RAG trả lời bằng cách tìm vài đoạn văn gần câu hỏi nhất rồi đưa cho mô hình ngôn ngữ đọc. Mỗi đoạn văn và câu hỏi đều được đổi thành một vector; “gần” nghĩa là góc giữa hai vector nhỏ. Trang này cho thấy hai cách tìm: so với tất cả (vét cạn), hoặc chia kho thành các cụm rồi chỉ tìm trong vài cụm gần nhất (IVF).</p>
+  </header>
+
+  <section class="part" id="emb">
+    <header><div class="eyebrow">Phần 1 · Bài toán</div><h2>Từ câu hỏi đến k đoạn văn gần nhất</h2></header>
+    <div class="pipe" id="pipe"></div>
+    <div class="controls" id="ex-btns" role="group" aria-label="Chọn câu hỏi ví dụ"></div>
+    <div class="exgrid" id="ex-grid"></div>
+    <p class="note">Kết quả thật trên kho tin tức, chạy sẵn bằng mã nguồn của đồ án. ✓ là bài cũng có trong 5 kết quả của vét cạn; ✗ là bài IVF chọn thay cho một bài đúng bị bỏ sót.</p>
+    <p class="note">Ở các phần sau, mỗi đoạn văn được vẽ thành một điểm trên mặt phẳng để dễ nhìn. Vector thật có 256 chiều (thực nghiệm dùng <span class="nCorpus"></span> bài báo tiếng Việt), nhưng thuật toán làm đúng những việc như trên hình.</p>
+  </section>
+
+  <section class="part" id="bf">
+    <header><div class="eyebrow">Phần 2 · Thuật toán 1</div><h2>Vét cạn: đo khoảng cách tới mọi điểm</h2>
+      <p>Bấm vào bản đồ để đặt câu hỏi ở chỗ khác. Vét cạn luôn đúng, nhưng số phép tính bằng đúng số đoạn văn n.</p></header>
+    <div class="grid2">
+      <div class="stage" id="bf-svg"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        <div class="stats">
+          <div class="stat"><span>Đã xét</span><b id="bf-seen">0</b></div>
+          <div class="stat"><span>Tổng số đoạn văn n</span><b id="bf-n">0</b></div>
+          <div class="stat big"><span>Phép tính khoảng cách</span><b id="bf-ops">0</b></div>
+        </div>
+        <div class="explain" id="bf-ex"></div>
+        <div class="legend"><span><i style="background:var(--scan)"></i>đã xét</span><span><i style="background:none;border:2.5px solid var(--hit)"></i>5 điểm gần nhất hiện tại</span><span>★ câu hỏi</span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" id="bf-reset">⏮ Đầu</button>
+      <button type="button" class="primary" id="bf-step">Xét tiếp 40 điểm ▶</button>
+      <button type="button" id="bf-play">Tự chạy</button>
+      <span class="count mono" id="bf-count"></span>
+    </div>
+  </section>
+
+  <section class="part" id="km">
+    <header><div class="eyebrow">Phần 3 · Thuật toán 2, bước chuẩn bị</div><h2>IVF xây chỉ mục: k-means chia kho thành các cụm</h2>
+      <p>Làm một lần trước khi có câu hỏi. Mỗi vòng: gán mỗi điểm về tâm gần nhất, rồi dời tâm về trung bình các điểm của cụm. Kết quả là danh sách ngược (inverted file): mỗi cụm giữ danh sách các đoạn văn của nó.</p></header>
+    <div class="grid2">
+      <div class="stage" id="km-svg"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        <div class="stats">
+          <div class="stat"><span>Vòng k-means</span><b id="km-it">0</b></div>
+          <div class="stat"><span>Số cụm nlist</span><b id="km-k">0</b></div>
+          <div class="stat big"><span>Điểm đổi cụm ở vòng này</span><b id="km-moved">–</b></div>
+        </div>
+        <div class="explain" id="km-ex"></div>
+        <div class="legend" id="km-tbl"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" id="km-reset">⏮ Khởi tạo</button>
+      <button type="button" class="primary" id="km-step">Vòng tiếp ▶</button>
+      <button type="button" id="km-play">Tự chạy</button>
+      <span class="count mono" id="km-count"></span>
+    </div>
+  </section>
+
+  <section class="part" id="ivf">
+    <header><div class="eyebrow">Phần 4 · Thuật toán 2, khi có câu hỏi</div><h2>IVF tìm kiếm: chỉ mở nprobe cụm gần nhất</h2>
+      <p>Đi từng bước, hoặc kéo thanh nprobe để xem đánh đổi giữa tốc độ và độ chính xác. Bấm vào bản đồ để đặt câu hỏi ở gần ranh giới hai cụm: đó là lúc IVF dễ bỏ sót.</p></header>
+    <div class="grid2">
+      <div class="stage" id="ivf-svg"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        <div class="stats">
+          <div class="stat"><span>So với tâm cụm</span><b id="ivf-c">0</b></div>
+          <div class="stat"><span>So với điểm trong cụm</span><b id="ivf-p">0</b></div>
+          <div class="stat"><span>Tổng (vét cạn cần <span id="ivf-n"></span>)</span><b id="ivf-ops">0</b></div>
+          <div class="stat"><span>Recall@5 (so với vét cạn)</span><b id="ivf-rec">–</b></div>
+        </div>
+        <div class="explain" id="ivf-ex"></div>
+        <div class="legend"><span><i style="background:none;border:2.5px solid var(--hit)"></i>tìm được và đúng</span><span><i style="background:none;border:2.5px dashed var(--miss)"></i>bị bỏ sót</span><span>◆ tâm cụm</span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" id="ivf-reset">⏮ Đầu</button>
+      <button type="button" class="primary" id="ivf-step">Bước tiếp ▶</button>
+      <label class="rng" for="ivf-np">nprobe <input type="range" id="ivf-np" min="1" max="12" value="2"><b class="mono" id="ivf-npv">2</b></label>
+      <span class="count mono" id="ivf-count"></span>
+    </div>
+  </section>
+
+  <section class="part" id="cx">
+    <header><div class="eyebrow">Phần 5 · Phân tích</div><h2>Độ phức tạp: n phép tính so với √n + n·nprobe/√n</h2>
+      <p>Với nlist = √n cụm đều nhau, IVF tính khoảng cách tới √n tâm cụm và tới khoảng nprobe·√n điểm. Kéo thanh để xem tỉ lệ tiết kiệm khi kho lớn dần.</p></header>
+    <div class="grid2">
+      <div class="stage" id="cx-svg" style="background:var(--panel)"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        <label class="rng" for="cx-n">n = <b class="mono" id="cx-nv"></b><input type="range" id="cx-n" min="3" max="7" step="0.1" value="4.7"></label>
+        <label class="rng" for="cx-p">nprobe = <b class="mono" id="cx-pv"></b><input type="range" id="cx-p" min="1" max="32" step="1" value="8"></label>
+        <div class="stats">
+          <div class="stat"><span>Vét cạn: n</span><b id="cx-bf"></b></div>
+          <div class="stat"><span>IVF: √n + nprobe·√n</span><b id="cx-ivf"></b></div>
+          <div class="stat big"><span>IVF ít phép tính hơn</span><b id="cx-x"></b></div>
+        </div>
+        <p class="note">Mỗi “phép tính” là một tích vô hướng d chiều (d = 256), nên thời gian thật nhân thêm d. Bộ nhớ: vét cạn n·d số; IVF thêm √n·d cho tâm cụm và n chỉ số.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="res">
+    <header><div class="eyebrow">Phần 6 · Thực nghiệm</div><h2>Kết quả trên <span class="nCorpus"></span> bài báo tiếng Việt (VNTC)</h2>
+      <p id="res-sub"></p></header>
+    <div class="grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div class="stage" id="res-time" style="background:var(--panel)"></div>
+      <div class="stage" id="res-rec" style="background:var(--panel)"></div>
+    </div>
+    <div class="tbl"><table id="res-tbl"></table></div>
+    <p class="note" id="res-sys"></p>
+  </section>
+</div>

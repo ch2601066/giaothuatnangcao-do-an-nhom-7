@@ -1,0 +1,6 @@
+.venv/
+data/
+__pycache__/
+viz/frames/
+viz/s_*.png
+*.log

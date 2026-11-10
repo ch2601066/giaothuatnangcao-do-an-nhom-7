@@ -1,0 +1,582 @@
+[
+ {
+  "q": "Đội tuyển bóng đá Việt Nam thắng Thái Lan",
+  "runs": [
+   {
+    "name": "Vét cạn",
+    "ms": 1.8801989999701618,
+    "ops": 48758,
+    "hits": [
+     {
+      "id": 13301,
+      "score": 0.6821149587631226,
+      "topic": "Thể thao",
+      "title": "HLV Peter Withe đã có mặt tại Việt Nam"
+     },
+     {
+      "id": 39756,
+      "score": 0.677178680896759,
+      "topic": "Thể thao",
+      "title": "Hủy chuyến tập huấn của đội tuyển Thái Lan tại Pleiku"
+     },
+     {
+      "id": 27645,
+      "score": 0.6622881889343262,
+      "topic": "Thể thao",
+      "title": "Tổ chức trận đấu tôn vinh thế hệ vàng của bóng đá VN"
+     },
+     {
+      "id": 29567,
+      "score": 0.658042311668396,
+      "topic": "Thể thao",
+      "title": "Porto B sẽ tham dự Cup Độc Lập"
+     },
+     {
+      "id": 39459,
+      "score": 0.6544378995895386,
+      "topic": "Thể thao",
+      "title": "'Thế hệ vàng' Việt Nam đã sẵn sàng xung trận lần cuối"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=1",
+    "ms": 0.022364000074048818,
+    "ops": 356,
+    "hits": [
+     {
+      "id": 13301,
+      "score": 0.6821149587631226,
+      "topic": "Thể thao",
+      "title": "HLV Peter Withe đã có mặt tại Việt Nam"
+     },
+     {
+      "id": 39756,
+      "score": 0.677178680896759,
+      "topic": "Thể thao",
+      "title": "Hủy chuyến tập huấn của đội tuyển Thái Lan tại Pleiku"
+     },
+     {
+      "id": 42853,
+      "score": 0.6522012948989868,
+      "topic": "Thể thao",
+      "title": "LĐBĐVN từng giấu một vụ nộp phạt 20.000 USD"
+     },
+     {
+      "id": 19206,
+      "score": 0.5826094746589661,
+      "topic": "Thể thao",
+      "title": "Christian Letard làm HLV trưởng đội tuyển Congo"
+     },
+     {
+      "id": 11810,
+      "score": 0.5815094113349915,
+      "topic": "Thể thao",
+      "title": "HLV Peter Withe buộc LĐBĐVN tiếp tục đợi chờ"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=8",
+    "ms": 0.0628440000127739,
+    "ops": 1593,
+    "hits": [
+     {
+      "id": 13301,
+      "score": 0.6821149587631226,
+      "topic": "Thể thao",
+      "title": "HLV Peter Withe đã có mặt tại Việt Nam"
+     },
+     {
+      "id": 39756,
+      "score": 0.677178680896759,
+      "topic": "Thể thao",
+      "title": "Hủy chuyến tập huấn của đội tuyển Thái Lan tại Pleiku"
+     },
+     {
+      "id": 27645,
+      "score": 0.6622881889343262,
+      "topic": "Thể thao",
+      "title": "Tổ chức trận đấu tôn vinh thế hệ vàng của bóng đá VN"
+     },
+     {
+      "id": 29567,
+      "score": 0.658042311668396,
+      "topic": "Thể thao",
+      "title": "Porto B sẽ tham dự Cup Độc Lập"
+     },
+     {
+      "id": 39459,
+      "score": 0.6544378995895386,
+      "topic": "Thể thao",
+      "title": "'Thế hệ vàng' Việt Nam đã sẵn sàng xung trận lần cuối"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Giá vàng trong nước tăng mạnh",
+  "runs": [
+   {
+    "name": "Vét cạn",
+    "ms": 1.8029620000561408,
+    "ops": 48758,
+    "hits": [
+     {
+      "id": 15201,
+      "score": 0.7271481156349182,
+      "topic": "Kinh doanh",
+      "title": "Ngày 29.4, giá vàng thế giới đột ngột tăng mạnh 15,8 USD/ounce so với ngày 28.4, lên 654,8 USD/ounce. Theo giớ"
+     },
+     {
+      "id": 29284,
+      "score": 0.7243770360946655,
+      "topic": "Kinh doanh",
+      "title": "Vàng tăng giá mạnh"
+     },
+     {
+      "id": 15785,
+      "score": 0.7168341875076294,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng đột ngột giảm mạnh"
+     },
+     {
+      "id": 36514,
+      "score": 0.7156858444213867,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng nóng trở lại (NLĐ)- Trong phiên giao dịch trước khi nghỉ cuối tuần, giá vàng trên thị trường thế giới"
+     },
+     {
+      "id": 37375,
+      "score": 0.714475154876709,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng giảm hơn 10 USD/ounce"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=1",
+    "ms": 0.02140499998404266,
+    "ops": 358,
+    "hits": [
+     {
+      "id": 15201,
+      "score": 0.7271481156349182,
+      "topic": "Kinh doanh",
+      "title": "Ngày 29.4, giá vàng thế giới đột ngột tăng mạnh 15,8 USD/ounce so với ngày 28.4, lên 654,8 USD/ounce. Theo giớ"
+     },
+     {
+      "id": 29284,
+      "score": 0.7243770360946655,
+      "topic": "Kinh doanh",
+      "title": "Vàng tăng giá mạnh"
+     },
+     {
+      "id": 15785,
+      "score": 0.7168341875076294,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng đột ngột giảm mạnh"
+     },
+     {
+      "id": 36514,
+      "score": 0.7156858444213867,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng nóng trở lại (NLĐ)- Trong phiên giao dịch trước khi nghỉ cuối tuần, giá vàng trên thị trường thế giới"
+     },
+     {
+      "id": 37375,
+      "score": 0.714475154876709,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng giảm hơn 10 USD/ounce"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=8",
+    "ms": 0.07111600007192465,
+    "ops": 1809,
+    "hits": [
+     {
+      "id": 15201,
+      "score": 0.7271481156349182,
+      "topic": "Kinh doanh",
+      "title": "Ngày 29.4, giá vàng thế giới đột ngột tăng mạnh 15,8 USD/ounce so với ngày 28.4, lên 654,8 USD/ounce. Theo giớ"
+     },
+     {
+      "id": 29284,
+      "score": 0.7243770360946655,
+      "topic": "Kinh doanh",
+      "title": "Vàng tăng giá mạnh"
+     },
+     {
+      "id": 15785,
+      "score": 0.7168341875076294,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng đột ngột giảm mạnh"
+     },
+     {
+      "id": 36514,
+      "score": 0.7156858444213867,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng nóng trở lại (NLĐ)- Trong phiên giao dịch trước khi nghỉ cuối tuần, giá vàng trên thị trường thế giới"
+     },
+     {
+      "id": 37375,
+      "score": 0.714475154876709,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng giảm hơn 10 USD/ounce"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Virus cúm gia cầm H5N1 lây sang người",
+  "runs": [
+   {
+    "name": "Vét cạn",
+    "ms": 1.8942969999216075,
+    "ops": 48758,
+    "hits": [
+     {
+      "id": 28214,
+      "score": 0.7946544885635376,
+      "topic": "Sức khỏe",
+      "title": "Lông gia cầm có thể mang virus cúm"
+     },
+     {
+      "id": 20789,
+      "score": 0.7874439358711243,
+      "topic": "Sức khỏe",
+      "title": "Hỏi đáp về bệnh cúm A (phần 1)"
+     },
+     {
+      "id": 22848,
+      "score": 0.7807097434997559,
+      "topic": "Sức khỏe",
+      "title": "Canada xuất hiện cúm gà"
+     },
+     {
+      "id": 19026,
+      "score": 0.7629163265228271,
+      "topic": "Sức khỏe",
+      "title": "Cúm gà tới Azerbaijan"
+     },
+     {
+      "id": 37280,
+      "score": 0.7566325664520264,
+      "topic": "Chính trị – Xã hội",
+      "title": "VN đang ở ngưỡng của đại dịch cúm trên người"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=1",
+    "ms": 0.02440299999761919,
+    "ops": 498,
+    "hits": [
+     {
+      "id": 20789,
+      "score": 0.7874439358711243,
+      "topic": "Sức khỏe",
+      "title": "Hỏi đáp về bệnh cúm A (phần 1)"
+     },
+     {
+      "id": 22848,
+      "score": 0.7807097434997559,
+      "topic": "Sức khỏe",
+      "title": "Canada xuất hiện cúm gà"
+     },
+     {
+      "id": 19026,
+      "score": 0.7629163265228271,
+      "topic": "Sức khỏe",
+      "title": "Cúm gà tới Azerbaijan"
+     },
+     {
+      "id": 37280,
+      "score": 0.7566325664520264,
+      "topic": "Chính trị – Xã hội",
+      "title": "VN đang ở ngưỡng của đại dịch cúm trên người"
+     },
+     {
+      "id": 23008,
+      "score": 0.7519332766532898,
+      "topic": "Sức khỏe",
+      "title": "Việt Nam có thể là điểm đầu tiên của đại dịch cúm"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=8",
+    "ms": 0.09818699993502378,
+    "ops": 2071,
+    "hits": [
+     {
+      "id": 28214,
+      "score": 0.7946544885635376,
+      "topic": "Sức khỏe",
+      "title": "Lông gia cầm có thể mang virus cúm"
+     },
+     {
+      "id": 20789,
+      "score": 0.7874439358711243,
+      "topic": "Sức khỏe",
+      "title": "Hỏi đáp về bệnh cúm A (phần 1)"
+     },
+     {
+      "id": 22848,
+      "score": 0.7807097434997559,
+      "topic": "Sức khỏe",
+      "title": "Canada xuất hiện cúm gà"
+     },
+     {
+      "id": 19026,
+      "score": 0.7629163265228271,
+      "topic": "Sức khỏe",
+      "title": "Cúm gà tới Azerbaijan"
+     },
+     {
+      "id": 37280,
+      "score": 0.7566325664520264,
+      "topic": "Chính trị – Xã hội",
+      "title": "VN đang ở ngưỡng của đại dịch cúm trên người"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Microsoft phát hành bản vá lỗi bảo mật Windows",
+  "runs": [
+   {
+    "name": "Vét cạn",
+    "ms": 1.8338060000360201,
+    "ops": 48758,
+    "hits": [
+     {
+      "id": 27913,
+      "score": 0.7886275053024292,
+      "topic": "Vi tính",
+      "title": "Bản vá lỗi dành cho Windows và Internet Explorer"
+     },
+     {
+      "id": 41081,
+      "score": 0.7863843441009521,
+      "topic": "Vi tính",
+      "title": "Bản vá lỗi Windows mới vẫn thủng"
+     },
+     {
+      "id": 14151,
+      "score": 0.7850029468536377,
+      "topic": "Vi tính",
+      "title": "Microsoft phát hành bản nâng cấp tháng 5 để vá 1 lỗi"
+     },
+     {
+      "id": 29445,
+      "score": 0.7836004495620728,
+      "topic": "Vi tính",
+      "title": "Sẽ có bản nâng cấp Service Pack 3 cho Windows XP"
+     },
+     {
+      "id": 32142,
+      "score": 0.7794382572174072,
+      "topic": "Vi tính",
+      "title": "Microsoft phát hành bản nâng cấp Windows tháng 4"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=1",
+    "ms": 0.020217000042066502,
+    "ops": 427,
+    "hits": [
+     {
+      "id": 27913,
+      "score": 0.7886275053024292,
+      "topic": "Vi tính",
+      "title": "Bản vá lỗi dành cho Windows và Internet Explorer"
+     },
+     {
+      "id": 41081,
+      "score": 0.7863843441009521,
+      "topic": "Vi tính",
+      "title": "Bản vá lỗi Windows mới vẫn thủng"
+     },
+     {
+      "id": 14151,
+      "score": 0.7850029468536377,
+      "topic": "Vi tính",
+      "title": "Microsoft phát hành bản nâng cấp tháng 5 để vá 1 lỗi"
+     },
+     {
+      "id": 32142,
+      "score": 0.7794382572174072,
+      "topic": "Vi tính",
+      "title": "Microsoft phát hành bản nâng cấp Windows tháng 4"
+     },
+     {
+      "id": 38067,
+      "score": 0.7792513370513916,
+      "topic": "Vi tính",
+      "title": "Mã khai thác lỗi giống lỗ hổng bị Zotob lợi dụng"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=8",
+    "ms": 0.09992899992994353,
+    "ops": 2253,
+    "hits": [
+     {
+      "id": 27913,
+      "score": 0.7886275053024292,
+      "topic": "Vi tính",
+      "title": "Bản vá lỗi dành cho Windows và Internet Explorer"
+     },
+     {
+      "id": 41081,
+      "score": 0.7863843441009521,
+      "topic": "Vi tính",
+      "title": "Bản vá lỗi Windows mới vẫn thủng"
+     },
+     {
+      "id": 14151,
+      "score": 0.7850029468536377,
+      "topic": "Vi tính",
+      "title": "Microsoft phát hành bản nâng cấp tháng 5 để vá 1 lỗi"
+     },
+     {
+      "id": 29445,
+      "score": 0.7836004495620728,
+      "topic": "Vi tính",
+      "title": "Sẽ có bản nâng cấp Service Pack 3 cho Windows XP"
+     },
+     {
+      "id": 32142,
+      "score": 0.7794382572174072,
+      "topic": "Vi tính",
+      "title": "Microsoft phát hành bản nâng cấp Windows tháng 4"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Xét xử vụ án tham nhũng đất đai",
+  "runs": [
+   {
+    "name": "Vét cạn",
+    "ms": 1.7776420000927828,
+    "ops": 48758,
+    "hits": [
+     {
+      "id": 37924,
+      "score": 0.5671541690826416,
+      "topic": "Pháp luật",
+      "title": "Viện kiểm sát không còn quyền khởi tố vụ án hành chính"
+     },
+     {
+      "id": 22102,
+      "score": 0.5550569295883179,
+      "topic": "Pháp luật",
+      "title": "Nguyên chánh văn phòng huyện Phú Quốc lĩnh 6 năm tù"
+     },
+     {
+      "id": 24266,
+      "score": 0.5538730621337891,
+      "topic": "Pháp luật",
+      "title": "Viện kiểm sát truy tố oan người vô tội"
+     },
+     {
+      "id": 29004,
+      "score": 0.5520899295806885,
+      "topic": "Pháp luật",
+      "title": "20-4-2004: phúc thẩm vụ 5 công dân kiện UBND tỉnh Bình Thuận"
+     },
+     {
+      "id": 1796,
+      "score": 0.5474646687507629,
+      "topic": "Pháp luật",
+      "title": "Ngày 17/10, phiên tòa xét xử vụ \"tham ô...\" và \"cố ý làm trái...\" xảy ra tại Xí nghiệp liên doanh Dầu khí Việt"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=1",
+    "ms": 0.02290899999479734,
+    "ops": 453,
+    "hits": [
+     {
+      "id": 22102,
+      "score": 0.5550569295883179,
+      "topic": "Pháp luật",
+      "title": "Nguyên chánh văn phòng huyện Phú Quốc lĩnh 6 năm tù"
+     },
+     {
+      "id": 1796,
+      "score": 0.5474646687507629,
+      "topic": "Pháp luật",
+      "title": "Ngày 17/10, phiên tòa xét xử vụ \"tham ô...\" và \"cố ý làm trái...\" xảy ra tại Xí nghiệp liên doanh Dầu khí Việt"
+     },
+     {
+      "id": 16912,
+      "score": 0.5462597012519836,
+      "topic": "Pháp luật",
+      "title": "Gia đình bị cáo rượt đánh thẩm phán ngay tại công đường"
+     },
+     {
+      "id": 34224,
+      "score": 0.5462512969970703,
+      "topic": "Pháp luật",
+      "title": "Xét xử phúc thẩm vụ gian lận ở Công ty Xổ số kiến thiết Long An"
+     },
+     {
+      "id": 22230,
+      "score": 0.5434861183166504,
+      "topic": "Pháp luật",
+      "title": "Phiên tòa xử vụ dầu khí tranh tụng quyết liệt"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=8",
+    "ms": 0.070757000003141,
+    "ops": 1769,
+    "hits": [
+     {
+      "id": 37924,
+      "score": 0.5671541690826416,
+      "topic": "Pháp luật",
+      "title": "Viện kiểm sát không còn quyền khởi tố vụ án hành chính"
+     },
+     {
+      "id": 22102,
+      "score": 0.5550569295883179,
+      "topic": "Pháp luật",
+      "title": "Nguyên chánh văn phòng huyện Phú Quốc lĩnh 6 năm tù"
+     },
+     {
+      "id": 24266,
+      "score": 0.5538730621337891,
+      "topic": "Pháp luật",
+      "title": "Viện kiểm sát truy tố oan người vô tội"
+     },
+     {
+      "id": 29004,
+      "score": 0.5520899295806885,
+      "topic": "Pháp luật",
+      "title": "20-4-2004: phúc thẩm vụ 5 công dân kiện UBND tỉnh Bình Thuận"
+     },
+     {
+      "id": 1796,
+      "score": 0.5474646687507629,
+      "topic": "Pháp luật",
+      "title": "Ngày 17/10, phiên tòa xét xử vụ \"tham ô...\" và \"cố ý làm trái...\" xảy ra tại Xí nghiệp liên doanh Dầu khí Việt"
+     }
+    ]
+   }
+  ]
+ }
+]

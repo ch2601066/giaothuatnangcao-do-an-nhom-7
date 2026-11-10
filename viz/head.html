@@ -1,0 +1,82 @@
+<title>Vét cạn và IVF</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+/* Bố cục: một cột đọc; mỗi phần là một "bàn thí nghiệm": bản đồ điểm bên trái, bộ đếm phép tính bên phải.
+   Màu: chàm = câu hỏi và kết quả, vàng nghệ = điểm đang xét, mỗi cụm một màu nhạt. */
+:root {
+  --bg: #f3f5f7; --panel: #ffffff; --soft: #e9edf2; --line: #d3dae2; --ink: #16202c; --muted: #5d6977;
+  --accent: #3b4fd8; --hit: #3b4fd8; --scan: #d99a06; --miss: #c8412f; --ok: #1d8a5b; --dot: #9aa6b4;
+  --inv-bg: #16202c; --inv-fg: #ffffff; --inv-muted: #b9c3cf;
+  --font-ui: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10151c; --panel: #171e27; --soft: #212a35; --line: #2d3946; --ink: #e6ebf1; --muted: #9aa7b6;
+  --accent: #8c9bff; --hit: #8c9bff; --scan: #f0b429; --miss: #ef6a55; --ok: #3fbf86; --dot: #5f6c7b;
+  --inv-bg: #0a0e13; --inv-fg: #e6ebf1; --inv-muted: #9aa7b6; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #10151c; --panel: #171e27; --soft: #212a35; --line: #2d3946; --ink: #e6ebf1; --muted: #9aa7b6;
+  --accent: #8c9bff; --hit: #8c9bff; --scan: #f0b429; --miss: #ef6a55; --ok: #3fbf86; --dot: #5f6c7b;
+  --inv-bg: #0a0e13; --inv-fg: #e6ebf1; --inv-muted: #9aa7b6; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 15px; line-height: 1.6; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.15; margin: 0 0 8px; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; margin: 0 0 6px; text-wrap: balance; }
+p { margin: 0; }
+.lede { max-width: 70ch; color: var(--muted); font-size: 1.05rem; }
+.eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.part { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.part > header p { max-width: 76ch; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.stage { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.stage svg { display: block; width: 100%; height: auto; }
+.mono { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: inherit; font-size: 0.9rem; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+input[type=range] { flex: 1 1 160px; accent-color: var(--accent); }
+label.rng { display: flex; align-items: center; gap: 10px; flex: 1 1 260px; font-size: 0.9rem; }
+.count { margin-left: auto; color: var(--muted); font-size: 0.85rem; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat { background: var(--soft); border-radius: 10px; padding: 10px 12px; }
+.stat span { display: block; font-size: 0.78rem; color: var(--muted); }
+.stat span span { display: inline; }
+.stat b { font-family: var(--font-code); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.stat.big { grid-column: 1 / -1; background: var(--inv-bg); color: var(--inv-fg); }
+.stat.big span { color: var(--inv-muted); }
+.stat.big b { font-size: 1.8rem; color: var(--scan); }
+.explain { background: var(--soft); border-radius: 10px; padding: 12px 14px; }
+.explain b.t { display: block; margin-bottom: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--muted); align-items: center; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+td.n { text-align: right; font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.steps > div { background: var(--soft); border-radius: 10px; padding: 12px; }
+.steps b { display: block; margin-bottom: 2px; }
+.note { font-size: 0.85rem; color: var(--muted); }
+.pipe { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.pipe > div { flex: 1 1 150px; background: var(--soft); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.pipe > div.on { background: var(--inv-bg); color: var(--inv-fg); }
+.pipe > div.on .note { color: var(--inv-muted); }
+.pipe b { display: block; }
+.exgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 860px) { .exgrid { grid-template-columns: minmax(0, 1fr); } }
+.excol { background: var(--soft); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.excol h3 { font-size: 0.95rem; margin: 0; }
+.excol .meta { font-family: var(--font-code); font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+.excol ol { margin: 0; padding-left: 20px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px; }
+.excol li span.tp { color: var(--muted); font-size: 0.75rem; }
+.excol li.bad { color: var(--miss); }
+.vec { font-family: var(--font-code); font-size: 0.78rem; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>

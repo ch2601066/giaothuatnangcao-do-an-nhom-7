@@ -1,0 +1,1016 @@
+<title>Vét cạn và IVF</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+/* Bố cục: một cột đọc; mỗi phần là một "bàn thí nghiệm": bản đồ điểm bên trái, bộ đếm phép tính bên phải.
+   Màu: chàm = câu hỏi và kết quả, vàng nghệ = điểm đang xét, mỗi cụm một màu nhạt. */
+:root {
+  --bg: #f3f5f7; --panel: #ffffff; --soft: #e9edf2; --line: #d3dae2; --ink: #16202c; --muted: #5d6977;
+  --accent: #3b4fd8; --hit: #3b4fd8; --scan: #d99a06; --miss: #c8412f; --ok: #1d8a5b; --dot: #9aa6b4;
+  --inv-bg: #16202c; --inv-fg: #ffffff; --inv-muted: #b9c3cf;
+  --font-ui: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10151c; --panel: #171e27; --soft: #212a35; --line: #2d3946; --ink: #e6ebf1; --muted: #9aa7b6;
+  --accent: #8c9bff; --hit: #8c9bff; --scan: #f0b429; --miss: #ef6a55; --ok: #3fbf86; --dot: #5f6c7b;
+  --inv-bg: #0a0e13; --inv-fg: #e6ebf1; --inv-muted: #9aa7b6; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #10151c; --panel: #171e27; --soft: #212a35; --line: #2d3946; --ink: #e6ebf1; --muted: #9aa7b6;
+  --accent: #8c9bff; --hit: #8c9bff; --scan: #f0b429; --miss: #ef6a55; --ok: #3fbf86; --dot: #5f6c7b;
+  --inv-bg: #0a0e13; --inv-fg: #e6ebf1; --inv-muted: #9aa7b6; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 15px; line-height: 1.6; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.15; margin: 0 0 8px; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; margin: 0 0 6px; text-wrap: balance; }
+p { margin: 0; }
+.lede { max-width: 70ch; color: var(--muted); font-size: 1.05rem; }
+.eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.part { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.part > header p { max-width: 76ch; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.stage { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.stage svg { display: block; width: 100%; height: auto; }
+.mono { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: inherit; font-size: 0.9rem; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+input[type=range] { flex: 1 1 160px; accent-color: var(--accent); }
+label.rng { display: flex; align-items: center; gap: 10px; flex: 1 1 260px; font-size: 0.9rem; }
+.count { margin-left: auto; color: var(--muted); font-size: 0.85rem; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat { background: var(--soft); border-radius: 10px; padding: 10px 12px; }
+.stat span { display: block; font-size: 0.78rem; color: var(--muted); }
+.stat span span { display: inline; }
+.stat b { font-family: var(--font-code); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.stat.big { grid-column: 1 / -1; background: var(--inv-bg); color: var(--inv-fg); }
+.stat.big span { color: var(--inv-muted); }
+.stat.big b { font-size: 1.8rem; color: var(--scan); }
+.explain { background: var(--soft); border-radius: 10px; padding: 12px 14px; }
+.explain b.t { display: block; margin-bottom: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--muted); align-items: center; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+td.n { text-align: right; font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.steps > div { background: var(--soft); border-radius: 10px; padding: 12px; }
+.steps b { display: block; margin-bottom: 2px; }
+.note { font-size: 0.85rem; color: var(--muted); }
+.pipe { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.pipe > div { flex: 1 1 150px; background: var(--soft); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.pipe > div.on { background: var(--inv-bg); color: var(--inv-fg); }
+.pipe > div.on .note { color: var(--inv-muted); }
+.pipe b { display: block; }
+.exgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 860px) { .exgrid { grid-template-columns: minmax(0, 1fr); } }
+.excol { background: var(--soft); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.excol h3 { font-size: 0.95rem; margin: 0; }
+.excol .meta { font-family: var(--font-code); font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+.excol ol { margin: 0; padding-left: 20px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px; }
+.excol li span.tp { color: var(--muted); font-size: 0.75rem; }
+.excol li.bad { color: var(--miss); }
+.vec { font-family: var(--font-code); font-size: 0.78rem; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Phân tích và đánh giá thuật toán nâng cao · Đồ án nhóm 7</div>
+    <h1>Tìm đoạn văn liên quan cho chatbot: vét cạn và IVF</h1>
+    <p class="lede">Chatbot RAG trả lời bằng cách tìm vài đoạn văn gần câu hỏi nhất rồi đưa cho mô hình ngôn ngữ đọc. Mỗi đoạn văn và câu hỏi đều được đổi thành một vector; “gần” nghĩa là góc giữa hai vector nhỏ. Trang này cho thấy hai cách tìm: so với tất cả (vét cạn), hoặc chia kho thành các cụm rồi chỉ tìm trong vài cụm gần nhất (IVF).</p>
+  </header>
+
+  <section class="part" id="emb">
+    <header><div class="eyebrow">Phần 1 · Bài toán</div><h2>Từ câu hỏi đến k đoạn văn gần nhất</h2></header>
+    <div class="pipe" id="pipe"></div>
+    <div class="controls" id="ex-btns" role="group" aria-label="Chọn câu hỏi ví dụ"></div>
+    <div class="exgrid" id="ex-grid"></div>
+    <p class="note">Kết quả thật trên kho tin tức, chạy sẵn bằng mã nguồn của đồ án. ✓ là bài cũng có trong 5 kết quả của vét cạn; ✗ là bài IVF chọn thay cho một bài đúng bị bỏ sót.</p>
+    <p class="note">Ở các phần sau, mỗi đoạn văn được vẽ thành một điểm trên mặt phẳng để dễ nhìn. Vector thật có 256 chiều (thực nghiệm dùng <span class="nCorpus"></span> bài báo tiếng Việt), nhưng thuật toán làm đúng những việc như trên hình.</p>
+  </section>
+
+  <section class="part" id="bf">
+    <header><div class="eyebrow">Phần 2 · Thuật toán 1</div><h2>Vét cạn: đo khoảng cách tới mọi điểm</h2>
+      <p>Bấm vào bản đồ để đặt câu hỏi ở chỗ khác. Vét cạn luôn đúng, nhưng số phép tính bằng đúng số đoạn văn n.</p></header>
+    <div class="grid2">
+      <div class="stage" id="bf-svg"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        <div class="stats">
+          <div class="stat"><span>Đã xét</span><b id="bf-seen">0</b></div>
+          <div class="stat"><span>Tổng số đoạn văn n</span><b id="bf-n">0</b></div>
+          <div class="stat big"><span>Phép tính khoảng cách</span><b id="bf-ops">0</b></div>
+        </div>
+        <div class="explain" id="bf-ex"></div>
+        <div class="legend"><span><i style="background:var(--scan)"></i>đã xét</span><span><i style="background:none;border:2.5px solid var(--hit)"></i>5 điểm gần nhất hiện tại</span><span>★ câu hỏi</span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" id="bf-reset">⏮ Đầu</button>
+      <button type="button" class="primary" id="bf-step">Xét tiếp 40 điểm ▶</button>
+      <button type="button" id="bf-play">Tự chạy</button>
+      <span class="count mono" id="bf-count"></span>
+    </div>
+  </section>
+
+  <section class="part" id="km">
+    <header><div class="eyebrow">Phần 3 · Thuật toán 2, bước chuẩn bị</div><h2>IVF xây chỉ mục: k-means chia kho thành các cụm</h2>
+      <p>Làm một lần trước khi có câu hỏi. Mỗi vòng: gán mỗi điểm về tâm gần nhất, rồi dời tâm về trung bình các điểm của cụm. Kết quả là danh sách ngược (inverted file): mỗi cụm giữ danh sách các đoạn văn của nó.</p></header>
+    <div class="grid2">
+      <div class="stage" id="km-svg"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        <div class="stats">
+          <div class="stat"><span>Vòng k-means</span><b id="km-it">0</b></div>
+          <div class="stat"><span>Số cụm nlist</span><b id="km-k">0</b></div>
+          <div class="stat big"><span>Điểm đổi cụm ở vòng này</span><b id="km-moved">–</b></div>
+        </div>
+        <div class="explain" id="km-ex"></div>
+        <div class="legend" id="km-tbl"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" id="km-reset">⏮ Khởi tạo</button>
+      <button type="button" class="primary" id="km-step">Vòng tiếp ▶</button>
+      <button type="button" id="km-play">Tự chạy</button>
+      <span class="count mono" id="km-count"></span>
+    </div>
+  </section>
+
+  <section class="part" id="ivf">
+    <header><div class="eyebrow">Phần 4 · Thuật toán 2, khi có câu hỏi</div><h2>IVF tìm kiếm: chỉ mở nprobe cụm gần nhất</h2>
+      <p>Đi từng bước, hoặc kéo thanh nprobe để xem đánh đổi giữa tốc độ và độ chính xác. Bấm vào bản đồ để đặt câu hỏi ở gần ranh giới hai cụm: đó là lúc IVF dễ bỏ sót.</p></header>
+    <div class="grid2">
+      <div class="stage" id="ivf-svg"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        <div class="stats">
+          <div class="stat"><span>So với tâm cụm</span><b id="ivf-c">0</b></div>
+          <div class="stat"><span>So với điểm trong cụm</span><b id="ivf-p">0</b></div>
+          <div class="stat"><span>Tổng (vét cạn cần <span id="ivf-n"></span>)</span><b id="ivf-ops">0</b></div>
+          <div class="stat"><span>Recall@5 (so với vét cạn)</span><b id="ivf-rec">–</b></div>
+        </div>
+        <div class="explain" id="ivf-ex"></div>
+        <div class="legend"><span><i style="background:none;border:2.5px solid var(--hit)"></i>tìm được và đúng</span><span><i style="background:none;border:2.5px dashed var(--miss)"></i>bị bỏ sót</span><span>◆ tâm cụm</span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" id="ivf-reset">⏮ Đầu</button>
+      <button type="button" class="primary" id="ivf-step">Bước tiếp ▶</button>
+      <label class="rng" for="ivf-np">nprobe <input type="range" id="ivf-np" min="1" max="12" value="2"><b class="mono" id="ivf-npv">2</b></label>
+      <span class="count mono" id="ivf-count"></span>
+    </div>
+  </section>
+
+  <section class="part" id="cx">
+    <header><div class="eyebrow">Phần 5 · Phân tích</div><h2>Độ phức tạp: n phép tính so với √n + n·nprobe/√n</h2>
+      <p>Với nlist = √n cụm đều nhau, IVF tính khoảng cách tới √n tâm cụm và tới khoảng nprobe·√n điểm. Kéo thanh để xem tỉ lệ tiết kiệm khi kho lớn dần.</p></header>
+    <div class="grid2">
+      <div class="stage" id="cx-svg" style="background:var(--panel)"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        <label class="rng" for="cx-n">n = <b class="mono" id="cx-nv"></b><input type="range" id="cx-n" min="3" max="7" step="0.1" value="4.7"></label>
+        <label class="rng" for="cx-p">nprobe = <b class="mono" id="cx-pv"></b><input type="range" id="cx-p" min="1" max="32" step="1" value="8"></label>
+        <div class="stats">
+          <div class="stat"><span>Vét cạn: n</span><b id="cx-bf"></b></div>
+          <div class="stat"><span>IVF: √n + nprobe·√n</span><b id="cx-ivf"></b></div>
+          <div class="stat big"><span>IVF ít phép tính hơn</span><b id="cx-x"></b></div>
+        </div>
+        <p class="note">Mỗi “phép tính” là một tích vô hướng d chiều (d = 256), nên thời gian thật nhân thêm d. Bộ nhớ: vét cạn n·d số; IVF thêm √n·d cho tâm cụm và n chỉ số.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="res">
+    <header><div class="eyebrow">Phần 6 · Thực nghiệm</div><h2>Kết quả trên <span class="nCorpus"></span> bài báo tiếng Việt (VNTC)</h2>
+      <p id="res-sub"></p></header>
+    <div class="grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div class="stage" id="res-time" style="background:var(--panel)"></div>
+      <div class="stage" id="res-rec" style="background:var(--panel)"></div>
+    </div>
+    <div class="tbl"><table id="res-tbl"></table></div>
+    <p class="note" id="res-sys"></p>
+  </section>
+</div>
+<script>window.RESULTS = {"sys": {"platform": "Linux-6.18.44-fc-v338-x86_64-with-glibc2.39", "python": "3.13.18", "numpy": "2.5.3", "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz", "cores": 2, "threads": "1", "ram_gb": 8.2}, "rows": [{"n": 1000, "algo": "brute", "nprobe": null, "nlist": null, "recall": 1.0, "ms_median": 0.024840499975198327, "ms_mean": 0.025086495005552933, "ops": 1000, "build_s": 7.532000040555431e-06, "topic_prec": 0.581}, {"n": 1000, "algo": "ivf", "nprobe": 1, "nlist": 32, "recall": 0.519, "ms_median": 0.01221999997369494, "ms_mean": 0.012722530001383348, "ops": 68.25, "build_s": 0.029448583000089457, "topic_prec": 0.629}, {"n": 1000, "algo": "ivf", "nprobe": 2, "nlist": 32, "recall": 0.6919999999999998, "ms_median": 0.01626300002044445, "ms_mean": 0.01641500499601989, "ops": 101.37, "build_s": 0.029448583000089457, "topic_prec": 0.617}, {"n": 1000, "algo": "ivf", "nprobe": 4, "nlist": 32, "recall": 0.81, "ms_median": 0.023430999988249823, "ms_mean": 0.025981065001587922, "ops": 165.55, "build_s": 0.029448583000089457, "topic_prec": 0.607}, {"n": 1000, "algo": "ivf", "nprobe": 8, "nlist": 32, "recall": 0.8960000000000001, "ms_median": 0.030402000049889466, "ms_mean": 0.030633970004600997, "ops": 297.225, "build_s": 0.029448583000089457, "topic_prec": 0.5880000000000001}, {"n": 1000, "algo": "ivf", "nprobe": 16, "nlist": 32, "recall": 0.9730000000000001, "ms_median": 0.04535699997632037, "ms_mean": 0.047176209997701335, "ops": 554.61, "build_s": 0.029448583000089457, "topic_prec": 0.5840000000000001}, {"n": 1000, "algo": "ivf", "nprobe": 32, "nlist": 32, "recall": 1.0, "ms_median": 0.07942450002929036, "ms_mean": 0.07911569499810867, "ops": 1032.0, "build_s": 0.029448583000089457, "topic_prec": 0.581}, {"n": 2000, "algo": "brute", "nprobe": null, "nlist": null, "recall": 1.0, "ms_median": 0.06451650006056298, "ms_mean": 0.0642333600018219, "ops": 2000, "build_s": 3.2020000162447104e-06, "topic_prec": 0.617}, {"n": 2000, "algo": "ivf", "nprobe": 1, "nlist": 45, "recall": 0.545, "ms_median": 0.014400499992461846, "ms_mean": 0.014347390003308647, "ops": 91.865, "build_s": 0.10726163399999677, "topic_prec": 0.636}, {"n": 2000, "algo": "ivf", "nprobe": 2, "nlist": 45, "recall": 0.693, "ms_median": 0.017362999983561167, "ms_mean": 0.017545094995625732, "ops": 139.555, "build_s": 0.10726163399999677, "topic_prec": 0.635}, {"n": 2000, "algo": "ivf", "nprobe": 4, "nlist": 45, "recall": 0.818, "ms_median": 0.023599000030571915, "ms_mean": 0.02326916999891182, "ops": 236.855, "build_s": 0.10726163399999677, "topic_prec": 0.639}, {"n": 2000, "algo": "ivf", "nprobe": 8, "nlist": 45, "recall": 0.89, "ms_median": 0.03046600005518485, "ms_mean": 0.03084506499533291, "ops": 430.085, "build_s": 0.10726163399999677, "topic_prec": 0.6299999999999999}, {"n": 2000, "algo": "ivf", "nprobe": 16, "nlist": 45, "recall": 0.9670000000000001, "ms_median": 0.051227000028575276, "ms_mean": 0.050999099999557984, "ops": 805.21, "build_s": 0.10726163399999677, "topic_prec": 0.616}, {"n": 2000, "algo": "ivf", "nprobe": 32, "nlist": 45, "recall": 0.996, "ms_median": 0.09686399999964124, "ms_mean": 0.09666865000497182, "ops": 1536.23, "build_s": 0.10726163399999677, "topic_prec": 0.615}, {"n": 5000, "algo": "brute", "nprobe": null, "nlist": null, "recall": 1.0, "ms_median": 0.1846965000140699, "ms_mean": 0.18889925499877336, "ops": 5000, "build_s": 2.3939999209687812e-06, "topic_prec": 0.6659999999999999}, {"n": 5000, "algo": "ivf", "nprobe": 1, "nlist": 71, "recall": 0.5660000000000001, "ms_median": 0.015358999974068865, "ms_mean": 0.015630295000050864, "ops": 145.93, "build_s": 0.23620688200003315, "topic_prec": 0.649}, {"n": 5000, "algo": "ivf", "nprobe": 2, "nlist": 71, "recall": 0.7020000000000001, "ms_median": 0.01856849996784149, "ms_mean": 0.01857676500094385, "ops": 219.29, "build_s": 0.23620688200003315, "topic_prec": 0.6580000000000001}, {"n": 5000, "algo": "ivf", "nprobe": 4, "nlist": 71, "recall": 0.812, "ms_median": 0.026357999956871936, "ms_mean": 0.02623220000089077, "ops": 367.69, "build_s": 0.23620688200003315, "topic_prec": 0.6630000000000001}, {"n": 5000, "algo": "ivf", "nprobe": 8, "nlist": 71, "recall": 0.894, "ms_median": 0.03932300000997202, "ms_mean": 0.044315500002767294, "ops": 659.54, "build_s": 0.23620688200003315, "topic_prec": 0.669}, {"n": 5000, "algo": "ivf", "nprobe": 16, "nlist": 71, "recall": 0.946, "ms_median": 0.06646199994975177, "ms_mean": 0.06807458500418306, "ops": 1246.025, "build_s": 0.23620688200003315, "topic_prec": 0.6709999999999999}, {"n": 5000, "algo": "ivf", "nprobe": 32, "nlist": 71, "recall": 0.9810000000000001, "ms_median": 0.1494304999596352, "ms_mean": 0.1513790150005434, "ops": 2403.13, "build_s": 0.23620688200003315, "topic_prec": 0.667}, {"n": 10000, "algo": "brute", "nprobe": null, "nlist": null, "recall": 1.0, "ms_median": 0.35959999996748593, "ms_mean": 0.3663475899952573, "ops": 10000, "build_s": 2.5499999765088432e-06, "topic_prec": 0.6809999999999999}, {"n": 10000, "algo": "ivf", "nprobe": 1, "nlist": 100, "recall": 0.5940000000000001, "ms_median": 0.014586000020244683, "ms_mean": 0.015072140003553613, "ops": 209.49, "build_s": 0.5226088910000044, "topic_prec": 0.67}, {"n": 10000, "algo": "ivf", "nprobe": 2, "nlist": 100, "recall": 0.7390000000000001, "ms_median": 0.01943250003932917, "ms_mean": 0.019905434999145655, "ops": 316.555, "build_s": 0.5226088910000044, "topic_prec": 0.6859999999999999}, {"n": 10000, "algo": "ivf", "nprobe": 4, "nlist": 100, "recall": 0.8430000000000001, "ms_median": 0.025473499931649712, "ms_mean": 0.026074569995557795, "ops": 533.355, "build_s": 0.5226088910000044, "topic_prec": 0.6940000000000001}, {"n": 10000, "algo": "ivf", "nprobe": 8, "nlist": 100, "recall": 0.9059999999999999, "ms_median": 0.03728649994627631, "ms_mean": 0.03823803499528822, "ops": 939.89, "build_s": 0.5226088910000044, "topic_prec": 0.6990000000000001}, {"n": 10000, "algo": "ivf", "nprobe": 16, "nlist": 100, "recall": 0.9470000000000002, "ms_median": 0.08078299993030669, "ms_mean": 0.08370036999622243, "ops": 1742.575, "build_s": 0.5226088910000044, "topic_prec": 0.693}, {"n": 10000, "algo": "ivf", "nprobe": 32, "nlist": 100, "recall": 0.971, "ms_median": 0.20677850000083708, "ms_mean": 0.20720768999751726, "ops": 3354.82, "build_s": 0.5226088910000044, "topic_prec": 0.688}, {"n": 20000, "algo": "brute", "nprobe": null, "nlist": null, "recall": 1.0, "ms_median": 0.7399360000590605, "ms_mean": 0.7545100950011374, "ops": 20000, "build_s": 3.0870000955474097e-06, "topic_prec": 0.684}, {"n": 20000, "algo": "ivf", "nprobe": 1, "nlist": 141, "recall": 0.598, "ms_median": 0.01840999993873993, "ms_mean": 0.01838710499953322, "ops": 289.65, "build_s": 1.2819877760000509, "topic_prec": 0.6969999999999998}, {"n": 20000, "algo": "ivf", "nprobe": 2, "nlist": 141, "recall": 0.715, "ms_median": 0.02400549999492796, "ms_mean": 0.02466972500144493, "ops": 439.365, "build_s": 1.2819877760000509, "topic_prec": 0.6970000000000001}, {"n": 20000, "algo": "ivf", "nprobe": 4, "nlist": 141, "recall": 0.8430000000000001, "ms_median": 0.031955499991909164, "ms_mean": 0.03227564999576771, "ops": 732.63, "build_s": 1.2819877760000509, "topic_prec": 0.7019999999999998}, {"n": 20000, "algo": "ivf", "nprobe": 8, "nlist": 141, "recall": 0.909, "ms_median": 0.049667500036321144, "ms_mean": 0.050583519999349846, "ops": 1317.42, "build_s": 1.2819877760000509, "topic_prec": 0.7030000000000001}, {"n": 20000, "algo": "ivf", "nprobe": 16, "nlist": 141, "recall": 0.9490000000000001, "ms_median": 0.1285114999518555, "ms_mean": 0.12924332000238792, "ops": 2464.945, "build_s": 1.2819877760000509, "topic_prec": 0.7030000000000001}, {"n": 20000, "algo": "ivf", "nprobe": 32, "nlist": 141, "recall": 0.98, "ms_median": 0.2718740000204889, "ms_mean": 0.2719038750058189, "ops": 4777.92, "build_s": 1.2819877760000509, "topic_prec": 0.69}, {"n": 48758, "algo": "brute", "nprobe": null, "nlist": null, "recall": 1.0, "ms_median": 1.7589709999583647, "ms_mean": 1.7942201400006752, "ops": 48758, "build_s": 2.8300000849412754e-06, "topic_prec": 0.7010000000000001}, {"n": 48758, "algo": "ivf", "nprobe": 1, "nlist": 221, "recall": 0.619, "ms_median": 0.020955499962838076, "ms_mean": 0.024032770002690995, "ops": 449.81, "build_s": 3.2896694960001014, "topic_prec": 0.67}, {"n": 48758, "algo": "ivf", "nprobe": 2, "nlist": 221, "recall": 0.768, "ms_median": 0.02515699992500231, "ms_mean": 0.02555343501171592, "ops": 683.67, "build_s": 3.2896694960001014, "topic_prec": 0.703}, {"n": 48758, "algo": "ivf", "nprobe": 4, "nlist": 221, "recall": 0.8740000000000001, "ms_median": 0.037733499993919395, "ms_mean": 0.04264044499507236, "ops": 1130.685, "build_s": 3.2896694960001014, "topic_prec": 0.701}, {"n": 48758, "algo": "ivf", "nprobe": 8, "nlist": 221, "recall": 0.919, "ms_median": 0.08251949998339114, "ms_mean": 0.08569612999508536, "ops": 2028.485, "build_s": 3.2896694960001014, "topic_prec": 0.7030000000000001}, {"n": 48758, "algo": "ivf", "nprobe": 16, "nlist": 221, "recall": 0.9570000000000001, "ms_median": 0.1854024999943249, "ms_mean": 0.18928737999885925, "ops": 3800.705, "build_s": 3.2896694960001014, "topic_prec": 0.7080000000000001}, {"n": 48758, "algo": "ivf", "nprobe": 32, "nlist": 221, "recall": 0.978, "ms_median": 0.35642850002659543, "ms_mean": 0.36373380499640007, "ops": 7271.525, "build_s": 3.2896694960001014, "topic_prec": 0.7030000000000001}], "tests": [{"n": 1000, "nlist": 32, "nprobe": 8, "bf_ms": 0.024840499975198327, "ivf_ms": 0.030402000049889466, "W": 37.0, "p": 2.5046751887306225e-34, "r": 0.8639124794894731, "faster_share": 0.015, "speedup": 0.8183899879482417, "prec_bf": 0.581, "prec_ivf": 0.5880000000000001, "W_prec": 9422.5, "p_prec": 0.4105088929081441, "ivf_times_ms": [0.0332, 0.0317, 0.0306, 0.0315, 0.0314, 0.0299, 0.03, 0.0311, 0.0322, 0.0313, 0.0299, 0.0308, 0.0317, 0.0312, 0.0324, 0.0324, 0.03, 0.03, 0.0296, 0.0278, 0.0301, 0.0283, 0.0277, 0.0274, 0.029, 0.027, 0.0281, 0.0271, 0.0276, 0.0271, 0.0279, 0.0274, 0.0288, 0.0277, 0.028, 0.0274, 0.0279, 0.0283, 0.0288, 0.0301, 0.0309, 0.0298, 0.0297, 0.0272, 0.027, 0.0284, 0.0275, 0.0272, 0.0266, 0.0273, 0.0277, 0.0283, 0.0274, 0.0284, 0.0276, 0.0271, 0.0275, 0.0331, 0.0285, 0.0274, 0.0293, 0.0274, 0.0273, 0.0319, 0.0312, 0.0295, 0.0319, 0.0312, 0.0316, 0.0294, 0.03, 0.03, 0.0296, 0.0296, 0.0304, 0.0313, 0.0304, 0.0299, 0.0304, 0.0317, 0.0305, 0.0321, 0.0313, 0.0308, 0.0305, 0.032, 0.0325, 0.0297, 0.0439, 0.0448, 0.0471, 0.0432, 0.0298, 0.0296, 0.03, 0.0305, 0.0293, 0.0305, 0.0326, 0.0302, 0.0326, 0.0315, 0.0319, 0.0307, 0.0313, 0.031, 0.0313, 0.0325, 0.0323, 0.0314, 0.0312, 0.0324, 0.0314, 0.0306, 0.0321, 0.0316, 0.0312, 0.0342, 0.031, 0.0305, 0.0313, 0.0306, 0.0341, 0.0319, 0.0316, 0.0317, 0.0312, 0.0325, 0.0311, 0.033, 0.032, 0.031, 0.0309, 0.0305, 0.0307, 0.0319, 0.0306, 0.032, 0.0334, 0.0323, 0.0323, 0.0313, 0.031, 0.032, 0.0359, 0.0324, 0.0328, 0.0309, 0.0303, 0.0307, 0.0296, 0.0304, 0.0296, 0.0299, 0.0317, 0.0308, 0.0311, 0.0311, 0.0298, 0.0309, 0.0317, 0.0312, 0.044, 0.0459, 0.0423, 0.0455, 0.0446, 0.0355, 0.0282, 0.0286, 0.0285, 0.0288, 0.0279, 0.0283, 0.0273, 0.0296, 0.0282, 0.0273, 0.0265, 0.0273, 0.0273, 0.028, 0.0291, 0.027, 0.027, 0.0281, 0.0271, 0.0273, 0.0276, 0.0285, 0.0275, 0.0292, 0.027, 0.0289, 0.0283, 0.0291, 0.0272, 0.0284, 0.0276, 0.0282]}, {"n": 2000, "nlist": 45, "nprobe": 8, "bf_ms": 0.06451650006056298, "ivf_ms": 0.03046600005518485, "W": 0.0, "p": 1.4361261857789638e-34, "r": 0.867104644269684, "faster_share": 1.0, "speedup": 2.0826296253513092, "prec_bf": 0.617, "prec_ivf": 0.6299999999999999, "W_prec": 8779.0, "p_prec": 0.0899638965390368, "ivf_times_ms": [0.0299, 0.0297, 0.0294, 0.0305, 0.0289, 0.0295, 0.0292, 0.03, 0.0302, 0.0301, 0.0318, 0.0302, 0.0295, 0.0309, 0.0298, 0.0306, 0.0299, 0.0292, 0.0314, 0.0291, 0.0306, 0.0291, 0.0297, 0.0289, 0.0299, 0.0289, 0.0307, 0.0307, 0.0305, 0.0301, 0.0372, 0.031, 0.0314, 0.0289, 0.0298, 0.0313, 0.0286, 0.0292, 0.0295, 0.0297, 0.0298, 0.0277, 0.0296, 0.03, 0.0294, 0.0315, 0.0285, 0.0289, 0.0296, 0.0298, 0.0294, 0.0307, 0.0291, 0.0299, 0.0305, 0.0306, 0.0296, 0.0304, 0.0316, 0.0315, 0.0346, 0.0329, 0.033, 0.0342, 0.0326, 0.0316, 0.0329, 0.0321, 0.0322, 0.0336, 0.0327, 0.0311, 0.033, 0.0345, 0.033, 0.0313, 0.0321, 0.0313, 0.0321, 0.031, 0.0324, 0.0329, 0.0339, 0.0321, 0.0318, 0.0328, 0.0327, 0.0351, 0.0327, 0.0318, 0.0303, 0.0329, 0.0317, 0.032, 0.0343, 0.033, 0.0325, 0.0332, 0.0311, 0.0317, 0.0338, 0.0331, 0.0319, 0.0294, 0.0276, 0.0304, 0.0298, 0.0301, 0.0328, 0.0296, 0.0313, 0.031, 0.031, 0.0302, 0.0297, 0.0294, 0.0293, 0.0291, 0.0299, 0.0322, 0.0299, 0.033, 0.0325, 0.0346, 0.0306, 0.0299, 0.0297, 0.0304, 0.0308, 0.0314, 0.033, 0.0298, 0.0296, 0.0298, 0.0302, 0.0299, 0.03, 0.03, 0.0312, 0.0304, 0.032, 0.0302, 0.0302, 0.031, 0.0293, 0.0319, 0.0304, 0.03, 0.03, 0.0299, 0.0298, 0.0295, 0.0295, 0.0312, 0.0296, 0.0311, 0.0317, 0.0299, 0.0318, 0.0321, 0.0317, 0.0289, 0.0301, 0.0299, 0.0293, 0.0308, 0.0305, 0.0307, 0.0317, 0.0328, 0.0328, 0.0324, 0.0324, 0.0323, 0.0306, 0.034, 0.0302, 0.0285, 0.0291, 0.0301, 0.0286, 0.0274, 0.0314, 0.0301, 0.0293, 0.0311, 0.0311, 0.0298, 0.0298, 0.0316, 0.0304, 0.0316, 0.0293, 0.0305, 0.0302, 0.0295, 0.0304, 0.0317, 0.0296, 0.0313]}, {"n": 5000, "nlist": 71, "nprobe": 8, "bf_ms": 0.1846965000140699, "ivf_ms": 0.03932300000997202, "W": 0.0, "p": 1.4361261857789638e-34, "r": 0.867104644269684, "faster_share": 1.0, "speedup": 4.744623609876275, "prec_bf": 0.6659999999999999, "prec_ivf": 0.669, "W_prec": 9677.0, "p_prec": 0.6231850147085627, "ivf_times_ms": [0.0324, 0.0362, 0.0343, 0.0375, 0.0385, 0.037, 0.0393, 0.0392, 0.0398, 0.0383, 0.0402, 0.0383, 0.0378, 0.0376, 0.038, 0.0374, 0.0377, 0.0375, 0.0415, 0.0395, 0.0394, 0.039, 0.0389, 0.0387, 0.0367, 0.0386, 0.0391, 0.0357, 0.0362, 0.0356, 0.0394, 0.0366, 0.0398, 0.0367, 0.0393, 0.0383, 0.042, 0.0349, 0.0408, 0.0397, 0.0437, 0.0378, 0.0396, 0.0396, 0.0396, 0.0388, 0.0373, 0.0394, 0.0411, 0.0369, 0.0384, 0.0443, 0.0398, 0.0387, 0.0393, 0.0397, 0.0373, 0.0609, 0.042, 0.0389, 0.0434, 0.0397, 0.037, 0.0418, 0.0373, 0.0341, 0.0344, 0.036, 0.0388, 0.0378, 0.0393, 0.039, 0.0385, 0.0381, 0.0373, 0.0371, 0.0374, 0.0372, 0.0419, 0.0353, 0.0394, 0.039, 0.0367, 0.0364, 0.0375, 0.0378, 0.0359, 0.0382, 0.0373, 0.0354, 0.0386, 0.0381, 0.0365, 0.0407, 0.0367, 0.0352, 0.0387, 0.0365, 0.0388, 0.0383, 0.0404, 0.039, 0.0378, 0.0396, 0.0358, 0.0361, 0.0376, 0.0415, 0.0379, 0.0392, 0.0412, 0.0369, 0.0388, 0.0382, 0.0387, 0.0361, 0.0361, 0.0383, 0.0361, 0.0383, 0.0392, 0.0379, 0.0388, 0.0419, 0.0375, 0.0381, 0.0352, 0.0372, 0.0399, 0.04, 0.0378, 0.0368, 0.0387, 0.0395, 0.0401, 0.0385, 0.0364, 0.0405, 0.0412, 0.0553, 0.0704, 0.0568, 0.0672, 0.0631, 0.0572, 0.0581, 0.0711, 0.0649, 0.069, 0.064, 0.0676, 0.0614, 0.0642, 0.0717, 0.0648, 0.0756, 0.0689, 0.0626, 0.0627, 0.063, 0.0679, 0.0653, 0.0712, 0.063, 0.0632, 0.0675, 0.0717, 0.0694, 0.0692, 0.0672, 0.067, 0.0637, 0.0666, 0.0709, 0.0693, 0.0735, 0.0666, 0.0681, 0.0644, 0.0414, 0.0408, 0.0418, 0.0396, 0.0397, 0.0416, 0.0424, 0.0428, 0.0418, 0.0405, 0.0435, 0.0399, 0.0379, 0.0426, 0.0474, 0.0404, 0.0407, 0.0402, 0.0432, 0.0411, 0.04]}, {"n": 10000, "nlist": 100, "nprobe": 8, "bf_ms": 0.35959999996748593, "ivf_ms": 0.03728649994627631, "W": 0.0, "p": 1.4361261857789638e-34, "r": 0.867104644269684, "faster_share": 1.0, "speedup": 9.623274094880738, "prec_bf": 0.6809999999999999, "prec_ivf": 0.6990000000000001, "W_prec": 8659.5, "p_prec": 0.0649111975509221, "ivf_times_ms": [0.0343, 0.0357, 0.0349, 0.0371, 0.0347, 0.0336, 0.0394, 0.0431, 0.0426, 0.037, 0.0363, 0.039, 0.0371, 0.0357, 0.0367, 0.0448, 0.0396, 0.0398, 0.0434, 0.0424, 0.036, 0.0433, 0.0425, 0.0354, 0.0351, 0.0355, 0.0371, 0.0351, 0.0349, 0.0342, 0.0354, 0.0359, 0.0385, 0.0353, 0.035, 0.0407, 0.0352, 0.0362, 0.0366, 0.0371, 0.0349, 0.0369, 0.0352, 0.0369, 0.0381, 0.0418, 0.0384, 0.0385, 0.0391, 0.044, 0.0406, 0.048, 0.0391, 0.0368, 0.0361, 0.0352, 0.0353, 0.0372, 0.0427, 0.0383, 0.0397, 0.0369, 0.0332, 0.0387, 0.0356, 0.0374, 0.0418, 0.036, 0.045, 0.0371, 0.0351, 0.037, 0.0374, 0.0376, 0.0351, 0.0411, 0.0376, 0.0395, 0.037, 0.0368, 0.0357, 0.0335, 0.0383, 0.0346, 0.0361, 0.0429, 0.0351, 0.035, 0.0348, 0.0376, 0.038, 0.0364, 0.0364, 0.0389, 0.0384, 0.0359, 0.0347, 0.0356, 0.0366, 0.0371, 0.0359, 0.0344, 0.0364, 0.0365, 0.0348, 0.0354, 0.0353, 0.044, 0.0367, 0.0373, 0.0359, 0.048, 0.0391, 0.0347, 0.0375, 0.0357, 0.0403, 0.0352, 0.0366, 0.0377, 0.0345, 0.0346, 0.0393, 0.0423, 0.0362, 0.0355, 0.0348, 0.0383, 0.0375, 0.0411, 0.0375, 0.0377, 0.0392, 0.0402, 0.0411, 0.0415, 0.0399, 0.0456, 0.0454, 0.0373, 0.0407, 0.0354, 0.0407, 0.0372, 0.034, 0.041, 0.0396, 0.0402, 0.0383, 0.0411, 0.0399, 0.0403, 0.0396, 0.0446, 0.0412, 0.0443, 0.037, 0.0452, 0.0459, 0.0418, 0.0473, 0.048, 0.0391, 0.0386, 0.0393, 0.0383, 0.0413, 0.0403, 0.0394, 0.0367, 0.0346, 0.0372, 0.0364, 0.0346, 0.0366, 0.0392, 0.0403, 0.0405, 0.0401, 0.0382, 0.0384, 0.036, 0.0434, 0.0368, 0.0339, 0.0374, 0.0366, 0.0346, 0.035, 0.0436, 0.0346, 0.0374, 0.0366, 0.0364, 0.0434, 0.0349, 0.0391, 0.037, 0.0392, 0.0498]}, {"n": 20000, "nlist": 141, "nprobe": 8, "bf_ms": 0.7399360000590605, "ivf_ms": 0.049667500036321144, "W": 0.0, "p": 1.4361464127613523e-34, "r": 0.8671045635847652, "faster_share": 1.0, "speedup": 14.837000041683554, "prec_bf": 0.684, "prec_ivf": 0.7030000000000001, "W_prec": 9081.5, "p_prec": 0.19783713834142924, "ivf_times_ms": [0.0493, 0.0531, 0.0505, 0.0551, 0.0533, 0.0496, 0.0449, 0.0513, 0.0568, 0.0548, 0.044, 0.0504, 0.0538, 0.0542, 0.0508, 0.0463, 0.049, 0.0443, 0.0534, 0.0441, 0.0448, 0.0492, 0.0431, 0.0458, 0.0458, 0.0474, 0.0456, 0.0472, 0.0417, 0.0476, 0.0508, 0.044, 0.0538, 0.0471, 0.0527, 0.0518, 0.0404, 0.0434, 0.059, 0.0519, 0.0431, 0.0535, 0.0577, 0.0558, 0.0518, 0.0474, 0.0476, 0.0493, 0.0431, 0.0479, 0.0438, 0.0524, 0.0543, 0.0458, 0.0417, 0.0499, 0.0456, 0.0509, 0.0529, 0.05, 0.0606, 0.0527, 0.0568, 0.0611, 0.0505, 0.0461, 0.0483, 0.054, 0.0489, 0.0435, 0.046, 0.0482, 0.0497, 0.0453, 0.0478, 0.0528, 0.0499, 0.048, 0.0486, 0.046, 0.0463, 0.0472, 0.0546, 0.0477, 0.0502, 0.0473, 0.0481, 0.0545, 0.0534, 0.0546, 0.0494, 0.0506, 0.0574, 0.0506, 0.0652, 0.0545, 0.0692, 0.0608, 0.0583, 0.0539, 0.0491, 0.0543, 0.0539, 0.05, 0.0517, 0.0527, 0.0547, 0.0712, 0.0633, 0.0614, 0.0521, 0.0506, 0.0485, 0.0558, 0.0555, 0.0549, 0.0515, 0.0495, 0.0513, 0.0563, 0.0556, 0.048, 0.044, 0.0622, 0.0475, 0.0445, 0.0453, 0.042, 0.0597, 0.053, 0.0544, 0.05, 0.0486, 0.0457, 0.0521, 0.0481, 0.0481, 0.0445, 0.0431, 0.0553, 0.0463, 0.0482, 0.0589, 0.0491, 0.0449, 0.0527, 0.0557, 0.042, 0.0481, 0.0471, 0.0485, 0.0489, 0.0478, 0.0562, 0.0421, 0.0559, 0.0413, 0.0488, 0.0582, 0.0512, 0.0498, 0.048, 0.0558, 0.0499, 0.0596, 0.0546, 0.0481, 0.0639, 0.0428, 0.0536, 0.043, 0.0455, 0.0439, 0.0529, 0.0514, 0.0759, 0.0486, 0.0428, 0.0495, 0.0537, 0.056, 0.0452, 0.0429, 0.0584, 0.0494, 0.0413, 0.0499, 0.0441, 0.0432, 0.0492, 0.0765, 0.0458, 0.046, 0.0435, 0.0398, 0.0474, 0.0556, 0.0464, 0.0567, 0.0485]}, {"n": 48758, "nlist": 221, "nprobe": 8, "bf_ms": 1.7589709999583647, "ivf_ms": 0.08251949998339114, "W": 0.0, "p": 1.4361464127613523e-34, "r": 0.8671045635847652, "faster_share": 1.0, "speedup": 22.115775305147817, "prec_bf": 0.7010000000000001, "prec_ivf": 0.7030000000000001, "W_prec": 9604.0, "p_prec": 0.5483740797669249, "ivf_times_ms": [0.0992, 0.0834, 0.0824, 0.1069, 0.0624, 0.0707, 0.0758, 0.0948, 0.1229, 0.1234, 0.1318, 0.0694, 0.0869, 0.1363, 0.1162, 0.061, 0.0851, 0.0747, 0.1152, 0.0786, 0.1067, 0.0661, 0.0572, 0.0717, 0.076, 0.0552, 0.1001, 0.1019, 0.077, 0.1079, 0.0663, 0.0564, 0.1184, 0.0515, 0.1012, 0.0599, 0.0623, 0.0868, 0.0561, 0.0978, 0.1124, 0.0928, 0.0627, 0.118, 0.0886, 0.0845, 0.0624, 0.0623, 0.0596, 0.0483, 0.0442, 0.1126, 0.1036, 0.0635, 0.0903, 0.1252, 0.0813, 0.0761, 0.1094, 0.0606, 0.1118, 0.0791, 0.0665, 0.1304, 0.0672, 0.049, 0.0658, 0.1059, 0.0519, 0.0745, 0.0556, 0.0622, 0.0837, 0.0538, 0.1261, 0.0941, 0.0919, 0.0762, 0.0665, 0.0654, 0.0526, 0.065, 0.0988, 0.0544, 0.091, 0.0929, 0.0672, 0.0922, 0.1113, 0.0646, 0.058, 0.0917, 0.0735, 0.0978, 0.0823, 0.1139, 0.0786, 0.0967, 0.0859, 0.0835, 0.0559, 0.1222, 0.0624, 0.0669, 0.0562, 0.0877, 0.0839, 0.1088, 0.1329, 0.1204, 0.126, 0.0597, 0.0968, 0.0731, 0.0527, 0.0661, 0.0896, 0.0718, 0.0842, 0.0802, 0.0716, 0.0888, 0.0986, 0.1262, 0.0643, 0.0752, 0.0705, 0.0689, 0.097, 0.0627, 0.0648, 0.1164, 0.0882, 0.0696, 0.1279, 0.0594, 0.0943, 0.0562, 0.0992, 0.1241, 0.1693, 0.0667, 0.135, 0.1023, 0.0663, 0.1211, 0.1258, 0.0633, 0.0731, 0.0631, 0.0724, 0.0711, 0.0906, 0.1398, 0.0753, 0.1037, 0.0924, 0.0857, 0.1205, 0.0798, 0.1139, 0.053, 0.0802, 0.0647, 0.0961, 0.0474, 0.0953, 0.1368, 0.0583, 0.0827, 0.0846, 0.072, 0.0585, 0.1757, 0.0759, 0.117, 0.091, 0.0766, 0.094, 0.1075, 0.0958, 0.0667, 0.0854, 0.0791, 0.1136, 0.0751, 0.1187, 0.0746, 0.0561, 0.0541, 0.0862, 0.0887, 0.0576, 0.08, 0.0557, 0.1038, 0.1341, 0.0926, 0.0904, 0.0696]}], "n_corpus": 48758, "dim": 256, "n_queries": 200, "k": 5}
+;
+window.EXAMPLES = [
+ {
+  "q": "Đội tuyển bóng đá Việt Nam thắng Thái Lan",
+  "runs": [
+   {
+    "name": "Vét cạn",
+    "ms": 1.8801989999701618,
+    "ops": 48758,
+    "hits": [
+     {
+      "id": 13301,
+      "score": 0.6821149587631226,
+      "topic": "Thể thao",
+      "title": "HLV Peter Withe đã có mặt tại Việt Nam"
+     },
+     {
+      "id": 39756,
+      "score": 0.677178680896759,
+      "topic": "Thể thao",
+      "title": "Hủy chuyến tập huấn của đội tuyển Thái Lan tại Pleiku"
+     },
+     {
+      "id": 27645,
+      "score": 0.6622881889343262,
+      "topic": "Thể thao",
+      "title": "Tổ chức trận đấu tôn vinh thế hệ vàng của bóng đá VN"
+     },
+     {
+      "id": 29567,
+      "score": 0.658042311668396,
+      "topic": "Thể thao",
+      "title": "Porto B sẽ tham dự Cup Độc Lập"
+     },
+     {
+      "id": 39459,
+      "score": 0.6544378995895386,
+      "topic": "Thể thao",
+      "title": "'Thế hệ vàng' Việt Nam đã sẵn sàng xung trận lần cuối"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=1",
+    "ms": 0.022364000074048818,
+    "ops": 356,
+    "hits": [
+     {
+      "id": 13301,
+      "score": 0.6821149587631226,
+      "topic": "Thể thao",
+      "title": "HLV Peter Withe đã có mặt tại Việt Nam"
+     },
+     {
+      "id": 39756,
+      "score": 0.677178680896759,
+      "topic": "Thể thao",
+      "title": "Hủy chuyến tập huấn của đội tuyển Thái Lan tại Pleiku"
+     },
+     {
+      "id": 42853,
+      "score": 0.6522012948989868,
+      "topic": "Thể thao",
+      "title": "LĐBĐVN từng giấu một vụ nộp phạt 20.000 USD"
+     },
+     {
+      "id": 19206,
+      "score": 0.5826094746589661,
+      "topic": "Thể thao",
+      "title": "Christian Letard làm HLV trưởng đội tuyển Congo"
+     },
+     {
+      "id": 11810,
+      "score": 0.5815094113349915,
+      "topic": "Thể thao",
+      "title": "HLV Peter Withe buộc LĐBĐVN tiếp tục đợi chờ"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=8",
+    "ms": 0.0628440000127739,
+    "ops": 1593,
+    "hits": [
+     {
+      "id": 13301,
+      "score": 0.6821149587631226,
+      "topic": "Thể thao",
+      "title": "HLV Peter Withe đã có mặt tại Việt Nam"
+     },
+     {
+      "id": 39756,
+      "score": 0.677178680896759,
+      "topic": "Thể thao",
+      "title": "Hủy chuyến tập huấn của đội tuyển Thái Lan tại Pleiku"
+     },
+     {
+      "id": 27645,
+      "score": 0.6622881889343262,
+      "topic": "Thể thao",
+      "title": "Tổ chức trận đấu tôn vinh thế hệ vàng của bóng đá VN"
+     },
+     {
+      "id": 29567,
+      "score": 0.658042311668396,
+      "topic": "Thể thao",
+      "title": "Porto B sẽ tham dự Cup Độc Lập"
+     },
+     {
+      "id": 39459,
+      "score": 0.6544378995895386,
+      "topic": "Thể thao",
+      "title": "'Thế hệ vàng' Việt Nam đã sẵn sàng xung trận lần cuối"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Giá vàng trong nước tăng mạnh",
+  "runs": [
+   {
+    "name": "Vét cạn",
+    "ms": 1.8029620000561408,
+    "ops": 48758,
+    "hits": [
+     {
+      "id": 15201,
+      "score": 0.7271481156349182,
+      "topic": "Kinh doanh",
+      "title": "Ngày 29.4, giá vàng thế giới đột ngột tăng mạnh 15,8 USD/ounce so với ngày 28.4, lên 654,8 USD/ounce. Theo giớ"
+     },
+     {
+      "id": 29284,
+      "score": 0.7243770360946655,
+      "topic": "Kinh doanh",
+      "title": "Vàng tăng giá mạnh"
+     },
+     {
+      "id": 15785,
+      "score": 0.7168341875076294,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng đột ngột giảm mạnh"
+     },
+     {
+      "id": 36514,
+      "score": 0.7156858444213867,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng nóng trở lại (NLĐ)- Trong phiên giao dịch trước khi nghỉ cuối tuần, giá vàng trên thị trường thế giới"
+     },
+     {
+      "id": 37375,
+      "score": 0.714475154876709,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng giảm hơn 10 USD/ounce"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=1",
+    "ms": 0.02140499998404266,
+    "ops": 358,
+    "hits": [
+     {
+      "id": 15201,
+      "score": 0.7271481156349182,
+      "topic": "Kinh doanh",
+      "title": "Ngày 29.4, giá vàng thế giới đột ngột tăng mạnh 15,8 USD/ounce so với ngày 28.4, lên 654,8 USD/ounce. Theo giớ"
+     },
+     {
+      "id": 29284,
+      "score": 0.7243770360946655,
+      "topic": "Kinh doanh",
+      "title": "Vàng tăng giá mạnh"
+     },
+     {
+      "id": 15785,
+      "score": 0.7168341875076294,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng đột ngột giảm mạnh"
+     },
+     {
+      "id": 36514,
+      "score": 0.7156858444213867,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng nóng trở lại (NLĐ)- Trong phiên giao dịch trước khi nghỉ cuối tuần, giá vàng trên thị trường thế giới"
+     },
+     {
+      "id": 37375,
+      "score": 0.714475154876709,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng giảm hơn 10 USD/ounce"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=8",
+    "ms": 0.07111600007192465,
+    "ops": 1809,
+    "hits": [
+     {
+      "id": 15201,
+      "score": 0.7271481156349182,
+      "topic": "Kinh doanh",
+      "title": "Ngày 29.4, giá vàng thế giới đột ngột tăng mạnh 15,8 USD/ounce so với ngày 28.4, lên 654,8 USD/ounce. Theo giớ"
+     },
+     {
+      "id": 29284,
+      "score": 0.7243770360946655,
+      "topic": "Kinh doanh",
+      "title": "Vàng tăng giá mạnh"
+     },
+     {
+      "id": 15785,
+      "score": 0.7168341875076294,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng đột ngột giảm mạnh"
+     },
+     {
+      "id": 36514,
+      "score": 0.7156858444213867,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng nóng trở lại (NLĐ)- Trong phiên giao dịch trước khi nghỉ cuối tuần, giá vàng trên thị trường thế giới"
+     },
+     {
+      "id": 37375,
+      "score": 0.714475154876709,
+      "topic": "Kinh doanh",
+      "title": "Giá vàng giảm hơn 10 USD/ounce"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Virus cúm gia cầm H5N1 lây sang người",
+  "runs": [
+   {
+    "name": "Vét cạn",
+    "ms": 1.8942969999216075,
+    "ops": 48758,
+    "hits": [
+     {
+      "id": 28214,
+      "score": 0.7946544885635376,
+      "topic": "Sức khỏe",
+      "title": "Lông gia cầm có thể mang virus cúm"
+     },
+     {
+      "id": 20789,
+      "score": 0.7874439358711243,
+      "topic": "Sức khỏe",
+      "title": "Hỏi đáp về bệnh cúm A (phần 1)"
+     },
+     {
+      "id": 22848,
+      "score": 0.7807097434997559,
+      "topic": "Sức khỏe",
+      "title": "Canada xuất hiện cúm gà"
+     },
+     {
+      "id": 19026,
+      "score": 0.7629163265228271,
+      "topic": "Sức khỏe",
+      "title": "Cúm gà tới Azerbaijan"
+     },
+     {
+      "id": 37280,
+      "score": 0.7566325664520264,
+      "topic": "Chính trị – Xã hội",
+      "title": "VN đang ở ngưỡng của đại dịch cúm trên người"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=1",
+    "ms": 0.02440299999761919,
+    "ops": 498,
+    "hits": [
+     {
+      "id": 20789,
+      "score": 0.7874439358711243,
+      "topic": "Sức khỏe",
+      "title": "Hỏi đáp về bệnh cúm A (phần 1)"
+     },
+     {
+      "id": 22848,
+      "score": 0.7807097434997559,
+      "topic": "Sức khỏe",
+      "title": "Canada xuất hiện cúm gà"
+     },
+     {
+      "id": 19026,
+      "score": 0.7629163265228271,
+      "topic": "Sức khỏe",
+      "title": "Cúm gà tới Azerbaijan"
+     },
+     {
+      "id": 37280,
+      "score": 0.7566325664520264,
+      "topic": "Chính trị – Xã hội",
+      "title": "VN đang ở ngưỡng của đại dịch cúm trên người"
+     },
+     {
+      "id": 23008,
+      "score": 0.7519332766532898,
+      "topic": "Sức khỏe",
+      "title": "Việt Nam có thể là điểm đầu tiên của đại dịch cúm"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=8",
+    "ms": 0.09818699993502378,
+    "ops": 2071,
+    "hits": [
+     {
+      "id": 28214,
+      "score": 0.7946544885635376,
+      "topic": "Sức khỏe",
+      "title": "Lông gia cầm có thể mang virus cúm"
+     },
+     {
+      "id": 20789,
+      "score": 0.7874439358711243,
+      "topic": "Sức khỏe",
+      "title": "Hỏi đáp về bệnh cúm A (phần 1)"
+     },
+     {
+      "id": 22848,
+      "score": 0.7807097434997559,
+      "topic": "Sức khỏe",
+      "title": "Canada xuất hiện cúm gà"
+     },
+     {
+      "id": 19026,
+      "score": 0.7629163265228271,
+      "topic": "Sức khỏe",
+      "title": "Cúm gà tới Azerbaijan"
+     },
+     {
+      "id": 37280,
+      "score": 0.7566325664520264,
+      "topic": "Chính trị – Xã hội",
+      "title": "VN đang ở ngưỡng của đại dịch cúm trên người"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Microsoft phát hành bản vá lỗi bảo mật Windows",
+  "runs": [
+   {
+    "name": "Vét cạn",
+    "ms": 1.8338060000360201,
+    "ops": 48758,
+    "hits": [
+     {
+      "id": 27913,
+      "score": 0.7886275053024292,
+      "topic": "Vi tính",
+      "title": "Bản vá lỗi dành cho Windows và Internet Explorer"
+     },
+     {
+      "id": 41081,
+      "score": 0.7863843441009521,
+      "topic": "Vi tính",
+      "title": "Bản vá lỗi Windows mới vẫn thủng"
+     },
+     {
+      "id": 14151,
+      "score": 0.7850029468536377,
+      "topic": "Vi tính",
+      "title": "Microsoft phát hành bản nâng cấp tháng 5 để vá 1 lỗi"
+     },
+     {
+      "id": 29445,
+      "score": 0.7836004495620728,
+      "topic": "Vi tính",
+      "title": "Sẽ có bản nâng cấp Service Pack 3 cho Windows XP"
+     },
+     {
+      "id": 32142,
+      "score": 0.7794382572174072,
+      "topic": "Vi tính",
+      "title": "Microsoft phát hành bản nâng cấp Windows tháng 4"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=1",
+    "ms": 0.020217000042066502,
+    "ops": 427,
+    "hits": [
+     {
+      "id": 27913,
+      "score": 0.7886275053024292,
+      "topic": "Vi tính",
+      "title": "Bản vá lỗi dành cho Windows và Internet Explorer"
+     },
+     {
+      "id": 41081,
+      "score": 0.7863843441009521,
+      "topic": "Vi tính",
+      "title": "Bản vá lỗi Windows mới vẫn thủng"
+     },
+     {
+      "id": 14151,
+      "score": 0.7850029468536377,
+      "topic": "Vi tính",
+      "title": "Microsoft phát hành bản nâng cấp tháng 5 để vá 1 lỗi"
+     },
+     {
+      "id": 32142,
+      "score": 0.7794382572174072,
+      "topic": "Vi tính",
+      "title": "Microsoft phát hành bản nâng cấp Windows tháng 4"
+     },
+     {
+      "id": 38067,
+      "score": 0.7792513370513916,
+      "topic": "Vi tính",
+      "title": "Mã khai thác lỗi giống lỗ hổng bị Zotob lợi dụng"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=8",
+    "ms": 0.09992899992994353,
+    "ops": 2253,
+    "hits": [
+     {
+      "id": 27913,
+      "score": 0.7886275053024292,
+      "topic": "Vi tính",
+      "title": "Bản vá lỗi dành cho Windows và Internet Explorer"
+     },
+     {
+      "id": 41081,
+      "score": 0.7863843441009521,
+      "topic": "Vi tính",
+      "title": "Bản vá lỗi Windows mới vẫn thủng"
+     },
+     {
+      "id": 14151,
+      "score": 0.7850029468536377,
+      "topic": "Vi tính",
+      "title": "Microsoft phát hành bản nâng cấp tháng 5 để vá 1 lỗi"
+     },
+     {
+      "id": 29445,
+      "score": 0.7836004495620728,
+      "topic": "Vi tính",
+      "title": "Sẽ có bản nâng cấp Service Pack 3 cho Windows XP"
+     },
+     {
+      "id": 32142,
+      "score": 0.7794382572174072,
+      "topic": "Vi tính",
+      "title": "Microsoft phát hành bản nâng cấp Windows tháng 4"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "q": "Xét xử vụ án tham nhũng đất đai",
+  "runs": [
+   {
+    "name": "Vét cạn",
+    "ms": 1.7776420000927828,
+    "ops": 48758,
+    "hits": [
+     {
+      "id": 37924,
+      "score": 0.5671541690826416,
+      "topic": "Pháp luật",
+      "title": "Viện kiểm sát không còn quyền khởi tố vụ án hành chính"
+     },
+     {
+      "id": 22102,
+      "score": 0.5550569295883179,
+      "topic": "Pháp luật",
+      "title": "Nguyên chánh văn phòng huyện Phú Quốc lĩnh 6 năm tù"
+     },
+     {
+      "id": 24266,
+      "score": 0.5538730621337891,
+      "topic": "Pháp luật",
+      "title": "Viện kiểm sát truy tố oan người vô tội"
+     },
+     {
+      "id": 29004,
+      "score": 0.5520899295806885,
+      "topic": "Pháp luật",
+      "title": "20-4-2004: phúc thẩm vụ 5 công dân kiện UBND tỉnh Bình Thuận"
+     },
+     {
+      "id": 1796,
+      "score": 0.5474646687507629,
+      "topic": "Pháp luật",
+      "title": "Ngày 17/10, phiên tòa xét xử vụ \"tham ô...\" và \"cố ý làm trái...\" xảy ra tại Xí nghiệp liên doanh Dầu khí Việt"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=1",
+    "ms": 0.02290899999479734,
+    "ops": 453,
+    "hits": [
+     {
+      "id": 22102,
+      "score": 0.5550569295883179,
+      "topic": "Pháp luật",
+      "title": "Nguyên chánh văn phòng huyện Phú Quốc lĩnh 6 năm tù"
+     },
+     {
+      "id": 1796,
+      "score": 0.5474646687507629,
+      "topic": "Pháp luật",
+      "title": "Ngày 17/10, phiên tòa xét xử vụ \"tham ô...\" và \"cố ý làm trái...\" xảy ra tại Xí nghiệp liên doanh Dầu khí Việt"
+     },
+     {
+      "id": 16912,
+      "score": 0.5462597012519836,
+      "topic": "Pháp luật",
+      "title": "Gia đình bị cáo rượt đánh thẩm phán ngay tại công đường"
+     },
+     {
+      "id": 34224,
+      "score": 0.5462512969970703,
+      "topic": "Pháp luật",
+      "title": "Xét xử phúc thẩm vụ gian lận ở Công ty Xổ số kiến thiết Long An"
+     },
+     {
+      "id": 22230,
+      "score": 0.5434861183166504,
+      "topic": "Pháp luật",
+      "title": "Phiên tòa xử vụ dầu khí tranh tụng quyết liệt"
+     }
+    ]
+   },
+   {
+    "name": "IVF nprobe=8",
+    "ms": 0.070757000003141,
+    "ops": 1769,
+    "hits": [
+     {
+      "id": 37924,
+      "score": 0.5671541690826416,
+      "topic": "Pháp luật",
+      "title": "Viện kiểm sát không còn quyền khởi tố vụ án hành chính"
+     },
+     {
+      "id": 22102,
+      "score": 0.5550569295883179,
+      "topic": "Pháp luật",
+      "title": "Nguyên chánh văn phòng huyện Phú Quốc lĩnh 6 năm tù"
+     },
+     {
+      "id": 24266,
+      "score": 0.5538730621337891,
+      "topic": "Pháp luật",
+      "title": "Viện kiểm sát truy tố oan người vô tội"
+     },
+     {
+      "id": 29004,
+      "score": 0.5520899295806885,
+      "topic": "Pháp luật",
+      "title": "20-4-2004: phúc thẩm vụ 5 công dân kiện UBND tỉnh Bình Thuận"
+     },
+     {
+      "id": 1796,
+      "score": 0.5474646687507629,
+      "topic": "Pháp luật",
+      "title": "Ngày 17/10, phiên tòa xét xử vụ \"tham ô...\" và \"cố ý làm trái...\" xảy ra tại Xí nghiệp liên doanh Dầu khí Việt"
+     }
+    ]
+   }
+  ]
+ }
+];</script>
+<script>
+// ===== tiện ích =====
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a = {}, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
+const fmt = x => Math.round(x).toLocaleString('vi-VN');
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const W = 640, H = 440;
+const CLUSTER_COLORS = ['#e07a5f', '#3d9970', '#4f6bed', '#c9a227', '#9b5de5', '#2a9d8f', '#e76f9a', '#6c8ead', '#b5651d', '#5aa02c', '#d1495b', '#00a6ed'];
+// ===== dữ liệu đồ chơi: 6 chủ đề, 360 đoạn văn =====
+const TOPICS = [['Thể thao', 150, 120], ['Kinh doanh', 470, 110], ['Sức khỏe', 520, 300], ['Pháp luật', 330, 250], ['Vi tính', 130, 330], ['Văn hóa', 300, 390]];
+const R = rng(7), gauss = () => { let u = 0, v = 0; while (!u) u = R(); v = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+const PTS = [];
+TOPICS.forEach(([name, cx, cy], ti) => { for (let i = 0; i < 60; i++) PTS.push({ x: Math.max(14, Math.min(W - 14, cx + gauss() * 62)), y: Math.max(14, Math.min(H - 14, cy + gauss() * 48)), t: ti }); });
+const N = PTS.length, K5 = 5;
+const d2 = (a, b) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+const trueTop = q => PTS.map((p, i) => [d2(p, q), i]).sort((a, b) => a[0] - b[0]).slice(0, K5).map(x => x[1]);
+// ===== k-means 2D có lưu lịch sử =====
+const KC = 12;
+function kmeans2d(k, iters = 12) {
+  const r = rng(11), C = [PTS[Math.floor(r() * N)]].map(p => ({ x: p.x, y: p.y }));
+  while (C.length < k) { // k-means++
+    const D = PTS.map(p => Math.min(...C.map(c => d2(p, c)))), S = D.reduce((a, b) => a + b, 0); let u = r() * S, j = 0;
+    for (; j < N; j++) { u -= D[j]; if (u <= 0) break; } C.push({ x: PTS[Math.min(j, N - 1)].x, y: PTS[Math.min(j, N - 1)].y });
+  }
+  const hist = []; let prev = null;
+  for (let it = 0; it < iters; it++) {
+    const a = PTS.map(p => { let b = 0, bd = Infinity; C.forEach((c, j) => { const d = d2(p, c); if (d < bd) { bd = d; b = j; } }); return b; });
+    const moved = prev ? a.filter((x, i) => x !== prev[i]).length : N;
+    hist.push({ C: C.map(c => ({ ...c })), a, moved });
+    if (prev && moved === 0) break;
+    prev = a;
+    for (let j = 0; j < k; j++) { const m = PTS.filter((_, i) => a[i] === j); if (m.length) { C[j].x = m.reduce((s, p) => s + p.x, 0) / m.length; C[j].y = m.reduce((s, p) => s + p.y, 0) / m.length; } }
+  }
+  return hist;
+}
+const KH = kmeans2d(KC);
+const FIN = KH[KH.length - 1];
+// ===== vẽ =====
+function base(id, onClick) {
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' });
+  if (onClick) { svg.style.cursor = 'crosshair'; svg.addEventListener('click', e => { const r = svg.getBoundingClientRect(); onClick({ x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }); }); }
+  document.getElementById(id).replaceChildren(svg); return svg;
+}
+function cells(svg, C, active, fade) { // tô vùng Voronoi bằng lưới ô nhỏ
+  const g = el('g', { opacity: fade ? 0.10 : 0.14 }); const s = 16;
+  for (let y = 0; y < H; y += s) for (let x = 0; x < W; x += s) {
+    const p = { x: x + s / 2, y: y + s / 2 }; let b = 0, bd = Infinity; C.forEach((c, j) => { const d = d2(p, c); if (d < bd) { bd = d; b = j; } });
+    g.appendChild(el('rect', { x, y, width: s, height: s, fill: CLUSTER_COLORS[b % 12], opacity: active && !active.has(b) ? 0.25 : 1 }));
+  }
+  svg.appendChild(g);
+}
+function star(svg, q) {
+  const pts = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? 6 : 14, a = -Math.PI / 2 + i * Math.PI / 5; pts.push(`${q.x + r * Math.cos(a)},${q.y + r * Math.sin(a)}`); }
+  svg.appendChild(el('polygon', { points: pts.join(' '), fill: 'var(--hit)', stroke: 'var(--panel)', 'stroke-width': 2 }));
+}
+function ring(svg, p, color, dashed) { svg.appendChild(el('circle', { cx: p.x, cy: p.y, r: 9, fill: 'none', stroke: color, 'stroke-width': 2.6, 'stroke-dasharray': dashed ? '4 3' : 'none' })); }
+function topicLabels(svg) { TOPICS.forEach(([n, x, y]) => svg.appendChild(el('text', { x, y: y - 58, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: 'var(--muted)', 'font-family': 'Be Vietnam Pro, sans-serif' }, n))); }
+
+// ===== Phần 1: pipeline =====
+const PIPE = [['Câu hỏi', '“Đội tuyển Việt Nam thắng Thái Lan”'], ['Embedding', '[0,12; −0,03; 0,41; …] 256 số'], ['Tìm k = 5 vector gần nhất', 'theo cosine trong kho n đoạn văn'], ['Đưa cho LLM', 'đọc 5 đoạn văn rồi trả lời']];
+document.getElementById('pipe').innerHTML = PIPE.map(([h, b], i) => `<div class="${i === 2 ? 'on' : ''}"><b>${i + 1}. ${h}</b><span class="${i === 1 ? 'vec' : 'note'}">${b}</span></div>`).join('');
+
+// ===== Phần 1b: ví dụ thật =====
+let EXI = 0;
+function renderEX() {
+  const E = window.EXAMPLES; if (!E) return;
+  document.getElementById('ex-btns').innerHTML = '<span class="note">Thử câu hỏi:</span>' + E.map((e, i) => `<button type="button" data-ex="${i}" aria-pressed="${i === EXI}">${e.q}</button>`).join('');
+  document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { EXI = +b.dataset.ex; renderEX(); });
+  const e = E[EXI], truth = new Set(e.runs[0].hits.map(h => h.id));
+  document.getElementById('ex-grid').innerHTML = e.runs.map(r => `<div class="excol"><h3>${r.name}</h3><div class="meta">${r.ms.toFixed(3).replace('.', ',')} ms · ${fmt(r.ops)} phép tính</div><ol>` +
+    r.hits.map(h => `<li class="${truth.has(h.id) ? '' : 'bad'}">${truth.has(h.id) ? '✓' : '✗'} ${h.title} <span class="tp">[${h.topic}]</span></li>`).join('') + '</ol></div>').join('');
+}
+renderEX();
+
+// ===== Phần 2: vét cạn =====
+const BF = { q: { x: 300, y: 175 }, seen: 0, timer: null };
+const ORDER = PTS.map((_, i) => i).sort((a, b) => PTS[a].x - PTS[b].x); // quét từ trái sang phải cho dễ nhìn
+function renderBF() {
+  const svg = base('bf-svg', q => { BF.q = q; BF.seen = 0; renderBF(); }); topicLabels(svg);
+  const seen = new Set(ORDER.slice(0, BF.seen));
+  const best = [...seen].map(i => [d2(PTS[i], BF.q), i]).sort((a, b) => a[0] - b[0]).slice(0, K5).map(x => x[1]);
+  if (BF.seen > 0 && BF.seen < N) { const xl = PTS[ORDER[BF.seen - 1]].x; svg.appendChild(el('line', { x1: xl, x2: xl, y1: 0, y2: H, stroke: 'var(--scan)', 'stroke-width': 2, 'stroke-dasharray': '6 4' })); }
+  PTS.forEach((p, i) => svg.appendChild(el('circle', { cx: p.x, cy: p.y, r: 4.2, fill: seen.has(i) ? 'var(--scan)' : 'var(--dot)', opacity: seen.has(i) ? 0.9 : 0.55 })));
+  best.forEach(i => { svg.appendChild(el('line', { x1: BF.q.x, y1: BF.q.y, x2: PTS[i].x, y2: PTS[i].y, stroke: 'var(--hit)', 'stroke-width': 1.2, opacity: 0.6 })); ring(svg, PTS[i], 'var(--hit)'); });
+  star(svg, BF.q);
+  svg.setAttribute('aria-label', `Vét cạn: đã xét ${BF.seen} trên ${N} điểm`);
+  document.getElementById('bf-seen').textContent = BF.seen; document.getElementById('bf-n').textContent = N; document.getElementById('bf-ops').textContent = BF.seen;
+  document.getElementById('bf-count').textContent = `${BF.seen} / ${N}`;
+  document.getElementById('bf-ex').innerHTML = BF.seen === 0 ? '<b class="t">Chưa xét điểm nào</b>Vét cạn sẽ tính khoảng cách từ câu hỏi (★) tới từng điểm, giữ lại 5 điểm gần nhất đến giờ.'
+    : BF.seen < N ? `<b class="t">Đã xét ${BF.seen} điểm</b>Vòng tròn chàm là 5 điểm gần nhất trong số đã xét. Chúng còn có thể thay đổi, vì chưa xét hết.`
+    : `<b class="t">Xong: ${N} phép tính</b>Kết quả chắc chắn đúng. Kho có n đoạn văn thì cần n phép tính, mỗi phép tính d phép nhân: O(n·d) cho mỗi câu hỏi.`;
+}
+const bfStep = () => { BF.seen = Math.min(N, BF.seen + 40); renderBF(); };
+document.getElementById('bf-step').onclick = () => { stopBF(); bfStep(); };
+document.getElementById('bf-reset').onclick = () => { stopBF(); BF.seen = 0; renderBF(); };
+function stopBF() { if (BF.timer) clearInterval(BF.timer); BF.timer = null; document.getElementById('bf-play').textContent = 'Tự chạy'; }
+document.getElementById('bf-play').onclick = e => { if (BF.timer) return stopBF(); if (BF.seen >= N) BF.seen = 0; e.target.textContent = 'Dừng'; BF.timer = setInterval(() => { if (BF.seen >= N) return stopBF(); bfStep(); }, 450); };
+
+// ===== Phần 3: k-means =====
+const KM = { it: 0, timer: null };
+function diamond(svg, c, color, size = 9, strong) { svg.appendChild(el('polygon', { points: `${c.x},${c.y - size} ${c.x + size},${c.y} ${c.x},${c.y + size} ${c.x - size},${c.y}`, fill: color, stroke: strong ? 'var(--ink)' : 'var(--panel)', 'stroke-width': strong ? 2.2 : 1.6 })); }
+function renderKM() {
+  const h = KH[KM.it], svg = base('km-svg'); cells(svg, h.C);
+  PTS.forEach((p, i) => svg.appendChild(el('circle', { cx: p.x, cy: p.y, r: 4.2, fill: CLUSTER_COLORS[h.a[i] % 12], opacity: 0.9 })));
+  if (KM.it > 0) KH[KM.it - 1].C.forEach((c, j) => svg.appendChild(el('line', { x1: c.x, y1: c.y, x2: h.C[j].x, y2: h.C[j].y, stroke: 'var(--ink)', 'stroke-width': 1.4, 'stroke-dasharray': '3 3', opacity: 0.6 })));
+  h.C.forEach((c, j) => diamond(svg, c, CLUSTER_COLORS[j % 12], 9, true));
+  svg.setAttribute('aria-label', `K-means vòng ${KM.it + 1}`);
+  document.getElementById('km-it').textContent = KM.it + 1; document.getElementById('km-k').textContent = KC;
+  document.getElementById('km-moved').textContent = KM.it === 0 ? 'khởi tạo' : h.moved;
+  document.getElementById('km-count').textContent = `Vòng ${KM.it + 1} / ${KH.length}`;
+  const sizes = Array(KC).fill(0); h.a.forEach(x => sizes[x]++);
+  document.getElementById('km-tbl').innerHTML = '<span>Số điểm mỗi cụm:</span>' + sizes.map((s, j) => `<span class="mono"><i style="background:${CLUSTER_COLORS[j]};border-radius:2px"></i>${s}</span>`).join('');
+  document.getElementById('km-ex').innerHTML = KM.it === 0 ? `<b class="t">Khởi tạo k-means++</b>Chọn ${KC} tâm (◆) rải đều: tâm sau ưu tiên điểm còn xa các tâm đã chọn. Mỗi điểm thuộc về tâm gần nhất; màu nền là vùng của từng tâm.`
+    : KM.it === KH.length - 1 ? `<b class="t">Hội tụ sau ${KH.length} vòng</b>Không còn điểm đổi cụm. Lưu ${KC} tâm cụm và danh sách điểm của mỗi cụm. Chi phí mỗi vòng O(n·nlist·d).`
+    : `<b class="t">Vòng ${KM.it + 1}</b>Tâm dời về trung bình các điểm của cụm (nét đứt là đường dời), rồi gán lại điểm: ${h.moved} điểm đổi cụm.`;
+}
+document.getElementById('km-step').onclick = () => { stopKM(); KM.it = Math.min(KH.length - 1, KM.it + 1); renderKM(); };
+document.getElementById('km-reset').onclick = () => { stopKM(); KM.it = 0; renderKM(); };
+function stopKM() { if (KM.timer) clearInterval(KM.timer); KM.timer = null; document.getElementById('km-play').textContent = 'Tự chạy'; }
+document.getElementById('km-play').onclick = e => { if (KM.timer) return stopKM(); if (KM.it >= KH.length - 1) KM.it = 0; e.target.textContent = 'Dừng'; KM.timer = setInterval(() => { if (KM.it >= KH.length - 1) return stopKM(); KM.it++; renderKM(); }, 700); };
+
+// ===== Phần 4: IVF tìm kiếm =====
+const IV = { q: { x: 404, y: 196 }, step: 4, np: 1 };
+const STEPS = ['Các cụm đã xây', 'So câu hỏi với các tâm cụm', 'Chọn nprobe cụm gần nhất', 'Tìm trong các cụm đã chọn', 'So với đáp án của vét cạn'];
+function ivfState() {
+  const C = FIN.C, a = FIN.a;
+  const order = C.map((c, j) => [d2(c, IV.q), j]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  const chosen = new Set(order.slice(0, IV.np));
+  const cand = PTS.map((_, i) => i).filter(i => chosen.has(a[i]));
+  const found = cand.map(i => [d2(PTS[i], IV.q), i]).sort((x, y) => x[0] - y[0]).slice(0, K5).map(x => x[1]);
+  const truth = trueTop(IV.q);
+  const rec = found.filter(i => truth.includes(i)).length / K5;
+  return { C, a, order, chosen, cand, found, truth, rec };
+}
+function renderIVF() {
+  const S = ivfState(), st = IV.step, svg = base('ivf-svg', q => { IV.q = q; renderIVF(); });
+  cells(svg, S.C, st >= 2 ? S.chosen : null);
+  PTS.forEach((p, i) => { const inC = S.chosen.has(S.a[i]);
+    svg.appendChild(el('circle', { cx: p.x, cy: p.y, r: 4.2, fill: st >= 3 && inC ? 'var(--scan)' : CLUSTER_COLORS[S.a[i] % 12], opacity: st >= 2 && !inC ? 0.25 : 0.9 })); });
+  if (st >= 1) S.C.forEach((c, j) => svg.appendChild(el('line', { x1: IV.q.x, y1: IV.q.y, x2: c.x, y2: c.y, stroke: st >= 2 && S.chosen.has(j) ? 'var(--hit)' : 'var(--dot)', 'stroke-width': st >= 2 && S.chosen.has(j) ? 2.4 : 1, opacity: st >= 2 && !S.chosen.has(j) ? 0.35 : 0.8 })));
+  S.C.forEach((c, j) => diamond(svg, c, CLUSTER_COLORS[j % 12], 8, st >= 2 && S.chosen.has(j)));
+  if (st >= 3) S.found.forEach(i => ring(svg, PTS[i], 'var(--hit)'));
+  if (st >= 4) S.truth.filter(i => !S.found.includes(i)).forEach(i => ring(svg, PTS[i], 'var(--miss)', true));
+  star(svg, IV.q);
+  const cOps = st >= 1 ? KC : 0, pOps = st >= 3 ? S.cand.length : 0;
+  document.getElementById('ivf-c').textContent = cOps; document.getElementById('ivf-p').textContent = pOps; document.getElementById('ivf-ops').textContent = cOps + pOps;
+  document.getElementById('ivf-n').textContent = N; document.getElementById('ivf-rec').textContent = st >= 4 ? `${S.rec * 5}/5` : '–';
+  document.getElementById('ivf-np').value = IV.np; document.getElementById('ivf-npv').textContent = IV.np;
+  document.getElementById('ivf-count').textContent = `Bước ${st + 1} / 5: ${STEPS[st]}`;
+  const miss = S.truth.filter(i => !S.found.includes(i)).length;
+  const ex = [
+    `<b class="t">Đã có ${KC} cụm từ bước chuẩn bị</b>Câu hỏi ★ vừa tới. IVF chưa nhìn vào điểm nào cả.`,
+    `<b class="t">${KC} phép tính với tâm cụm</b>Thay vì so với ${N} điểm, IVF so câu hỏi với ${KC} tâm cụm ◆ trước.`,
+    `<b class="t">Mở ${IV.np} cụm gần nhất</b>Chỉ các điểm trong ${IV.np} cụm sáng màu được xét tiếp; ${N - S.cand.length} điểm còn lại bị bỏ qua.`,
+    `<b class="t">${S.cand.length} phép tính trong cụm</b>Tổng cộng ${KC + S.cand.length} phép tính, bằng ${Math.round(100 * (KC + S.cand.length) / N)}% của vét cạn.`,
+    miss ? `<b class="t">Recall@5 = ${5 - miss}/5</b>${miss} điểm đúng (vòng đỏ nét đứt) nằm ở cụm không được mở. Tăng nprobe để giảm bỏ sót, đổi lại tốn thêm phép tính.`
+      : `<b class="t">Recall@5 = 5/5</b>Tìm đủ 5 điểm như vét cạn mà chỉ dùng ${KC + S.cand.length} phép tính thay vì ${N}.`];
+  document.getElementById('ivf-ex').innerHTML = ex[st];
+  svg.setAttribute('aria-label', `IVF bước ${st + 1}, nprobe ${IV.np}, recall ${S.rec}`);
+}
+document.getElementById('ivf-step').onclick = () => { IV.step = (IV.step + 1) % 5; renderIVF(); };
+document.getElementById('ivf-reset').onclick = () => { IV.step = 0; renderIVF(); };
+document.getElementById('ivf-np').oninput = e => { IV.np = +e.target.value; IV.step = 4; renderIVF(); };
+
+// ===== Phần 5: độ phức tạp =====
+function renderCX() {
+  const n = Math.round(10 ** +document.getElementById('cx-n').value), p = +document.getElementById('cx-p').value, sq = Math.sqrt(n);
+  const ivf = sq + Math.min(n, p * sq);
+  document.getElementById('cx-nv').textContent = fmt(n); document.getElementById('cx-pv').textContent = p;
+  document.getElementById('cx-bf').textContent = fmt(n); document.getElementById('cx-ivf').textContent = fmt(ivf); document.getElementById('cx-x').textContent = (n / ivf).toFixed(1).replace('.', ',') + ' lần';
+  const w = 560, h = 320, x0 = 64, x1 = w - 16, y0 = 16, y1 = h - 40, lx = v => x0 + (x1 - x0) * (Math.log10(v) - 3) / 4, ly = v => y1 - (y1 - y0) * (Math.log10(v) - 1) / 6;
+  const svg = el('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': 'Số phép tính theo n, thang log' });
+  for (let e = 1; e <= 7; e++) { svg.appendChild(el('line', { x1: x0, x2: x1, y1: ly(10 ** e), y2: ly(10 ** e), stroke: 'var(--line)' })); svg.appendChild(el('text', { x: x0 - 8, y: ly(10 ** e) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace' }, `10^${e}`)); }
+  for (let e = 3; e <= 7; e++) svg.appendChild(el('text', { x: lx(10 ** e), y: h - 20, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace' }, `10^${e}`));
+  svg.appendChild(el('text', { x: x1, y: h - 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)', 'font-family': 'Be Vietnam Pro, sans-serif' }, 'n (số đoạn văn)'));
+  const line = (f, col, wd) => { const pts = []; for (let e = 3; e <= 7.001; e += 0.05) { const v = 10 ** e; pts.push(`${lx(v)},${ly(f(v))}`); } svg.appendChild(el('polyline', { points: pts.join(' '), fill: 'none', stroke: col, 'stroke-width': wd })); };
+  line(v => v, 'var(--scan)', 3); line(v => Math.sqrt(v) + Math.min(v, p * Math.sqrt(v)), 'var(--hit)', 3);
+  svg.appendChild(el('circle', { cx: lx(n), cy: ly(n), r: 5, fill: 'var(--scan)' })); svg.appendChild(el('circle', { cx: lx(n), cy: ly(ivf), r: 5, fill: 'var(--hit)' }));
+  svg.appendChild(el('line', { x1: lx(n), x2: lx(n), y1: ly(n), y2: ly(ivf), stroke: 'var(--muted)', 'stroke-dasharray': '3 3' }));
+  [['Vét cạn: n', 'var(--scan)', 0], [`IVF: √n + ${p}·√n`, 'var(--hit)', 1]].forEach(([t, c, k]) => { svg.appendChild(el('line', { x1: x0 + 12, x2: x0 + 32, y1: y0 + 10 + k * 18, y2: y0 + 10 + k * 18, stroke: c, 'stroke-width': 3 })); svg.appendChild(el('text', { x: x0 + 38, y: y0 + 14 + k * 18, 'font-size': 12, fill: 'var(--ink)', 'font-family': 'Be Vietnam Pro, sans-serif' }, t)); });
+  document.getElementById('cx-svg').replaceChildren(svg);
+}
+document.getElementById('cx-n').oninput = renderCX; document.getElementById('cx-p').oninput = renderCX;
+
+// ===== Phần 6: kết quả thực nghiệm =====
+function renderRES() {
+  const D = window.RESULTS; if (!D) return;
+  document.querySelectorAll('.nCorpus').forEach(e => e.textContent = fmt(D.n_corpus));
+  const main = D.tests[0].nprobe, ns = [...new Set(D.rows.map(r => r.n))];
+  const bf = ns.map(n => D.rows.find(r => r.n === n && r.algo === 'brute')), iv = ns.map(n => D.rows.find(r => r.n === n && r.algo === 'ivf' && r.nprobe === main));
+  document.getElementById('res-sub').textContent = `${D.n_queries} câu hỏi là tiêu đề bài báo không nằm trong kho; vector ${D.dim} chiều (TF-IDF + SVD); k = ${D.k}. IVF dùng nlist = √n cụm, nprobe = ${main} ở biểu đồ trái. Thời gian là trung vị trên các câu hỏi, mỗi câu đo ${5} lần lấy nhỏ nhất, 1 luồng CPU.`;
+  // biểu đồ thời gian theo n (log-log)
+  const w = 520, h = 320, x0 = 60, x1 = w - 16, y0 = 30, y1 = h - 44;
+  const ys = [...bf, ...iv].map(r => r.ms_median), lo = Math.floor(Math.log10(Math.min(...ys))), hi = Math.ceil(Math.log10(Math.max(...ys)));
+  const lx = v => x0 + (x1 - x0) * (Math.log10(v) - Math.log10(ns[0])) / (Math.log10(ns.at(-1)) - Math.log10(ns[0])), ly = v => y1 - (y1 - y0) * (Math.log10(v) - lo) / (hi - lo);
+  let svg = el('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': 'Thời gian mỗi truy vấn theo n' });
+  svg.appendChild(el('text', { x: x0, y: 18, 'font-size': 13, 'font-weight': 700, fill: 'var(--ink)', 'font-family': 'Be Vietnam Pro, sans-serif' }, 'Thời gian mỗi truy vấn (ms, thang log)'));
+  for (let e = lo; e <= hi; e++) { svg.appendChild(el('line', { x1: x0, x2: x1, y1: ly(10 ** e), y2: ly(10 ** e), stroke: 'var(--line)' })); svg.appendChild(el('text', { x: x0 - 8, y: ly(10 ** e) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace' }, String(10 ** e).replace('.', ','))); }
+  ns.forEach(n => svg.appendChild(el('text', { x: lx(n), y: h - 26, 'text-anchor': 'middle', 'font-size': 10.5, fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace' }, n >= 1000 ? (n / 1000).toFixed(n % 1000 ? 1 : 0) + 'k' : n)));
+  svg.appendChild(el('text', { x: x1, y: h - 8, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)', 'font-family': 'Be Vietnam Pro, sans-serif' }, 'n (số bài báo)'));
+  [[bf, 'var(--scan)', 'Vét cạn'], [iv, 'var(--hit)', `IVF, nprobe = ${main}`]].forEach(([arr, col, name], k) => {
+    svg.appendChild(el('polyline', { points: arr.map(r => `${lx(r.n)},${ly(r.ms_median)}`).join(' '), fill: 'none', stroke: col, 'stroke-width': 3 }));
+    arr.forEach(r => svg.appendChild(el('circle', { cx: lx(r.n), cy: ly(r.ms_median), r: 4, fill: col })));
+    svg.appendChild(el('line', { x1: x0 + 10, x2: x0 + 30, y1: y0 + 8 + k * 18, y2: y0 + 8 + k * 18, stroke: col, 'stroke-width': 3 }));
+    svg.appendChild(el('text', { x: x0 + 36, y: y0 + 12 + k * 18, 'font-size': 12, fill: 'var(--ink)', 'font-family': 'Be Vietnam Pro, sans-serif' }, name));
+  });
+  document.getElementById('res-time').replaceChildren(svg);
+  // recall và thời gian theo nprobe ở n lớn nhất
+  const nM = ns.at(-1), pr = D.rows.filter(r => r.n === nM && r.algo === 'ivf'), bfM = bf.at(-1);
+  const px = p => x0 + 14 + (x1 - 40 - x0) * Math.log2(p) / Math.log2(pr.at(-1).nprobe), pyR = v => y1 - (y1 - y0) * (v - 0.5) / 0.5;
+  svg = el('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': 'Recall theo nprobe' });
+  svg.appendChild(el('text', { x: x0, y: 18, 'font-size': 13, 'font-weight': 700, fill: 'var(--ink)', 'font-family': 'Be Vietnam Pro, sans-serif' }, `Recall@5 theo nprobe (n = ${fmt(nM)}, nlist = ${pr[0].nlist})`));
+  for (let v = 0.5; v <= 1.0001; v += 0.1) { svg.appendChild(el('line', { x1: x0, x2: x1, y1: pyR(v), y2: pyR(v), stroke: 'var(--line)' })); svg.appendChild(el('text', { x: x0 - 8, y: pyR(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace' }, v.toFixed(1).replace('.', ','))); }
+  svg.appendChild(el('polyline', { points: pr.map(r => `${px(r.nprobe)},${pyR(r.recall)}`).join(' '), fill: 'none', stroke: 'var(--hit)', 'stroke-width': 3 }));
+  pr.forEach(r => { svg.appendChild(el('circle', { cx: px(r.nprobe), cy: pyR(r.recall), r: 4.5, fill: 'var(--hit)' }));
+    svg.appendChild(el('text', { x: px(r.nprobe), y: h - 26, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace' }, r.nprobe));
+    svg.appendChild(el('text', { x: px(r.nprobe), y: pyR(r.recall) - 10, 'text-anchor': 'middle', 'font-size': 10.5, fill: 'var(--muted)', 'font-family': 'JetBrains Mono, monospace' }, `${r.ms_median.toFixed(2).replace('.', ',')} ms`)); });
+  svg.appendChild(el('text', { x: x1, y: h - 8, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)', 'font-family': 'Be Vietnam Pro, sans-serif' }, `nprobe (vét cạn: ${bfM.ms_median.toFixed(2).replace('.', ',')} ms, recall 1,0)`));
+  document.getElementById('res-rec').replaceChildren(svg);
+  // bảng Wilcoxon
+  const pf = p => p < 1e-4 ? '< 0,0001' : p.toFixed(4).replace('.', ',');
+  document.getElementById('res-tbl').innerHTML = '<thead><tr><th>n</th><th style="text-align:right">nlist</th><th style="text-align:right">Vét cạn (ms)</th><th style="text-align:right">IVF (ms)</th><th style="text-align:right">Nhanh hơn (lần)</th><th style="text-align:right">Recall@5</th><th style="text-align:right">p (Wilcoxon)</th><th>Kết luận (α = 0,05)</th></tr></thead><tbody>' +
+    D.tests.map(t => { const rr = D.rows.find(r => r.n === t.n && r.algo === 'ivf' && r.nprobe === t.nprobe); const sig = t.p < 0.05;
+      return `<tr><td class="mono">${fmt(t.n)}</td><td class="n">${t.nlist}</td><td class="n">${t.bf_ms.toFixed(3).replace('.', ',')}</td><td class="n">${t.ivf_ms.toFixed(3).replace('.', ',')}</td><td class="n">${t.speedup.toFixed(2).replace('.', ',')}</td><td class="n">${rr.recall.toFixed(3).replace('.', ',')}</td><td class="n">${pf(t.p)}</td><td>${!sig ? 'chưa khác biệt' : t.ivf_ms < t.bf_ms ? 'IVF nhanh hơn' : 'vét cạn nhanh hơn'}</td></tr>`; }).join('') + '</tbody>';
+  const s = D.sys; document.getElementById('res-sys').textContent = `Cấu hình máy: ${s.cpu}, ${s.cores} nhân, ${s.ram_gb ?? '?'} GB RAM; ${s.platform}; Python ${s.python}, NumPy ${s.numpy}; giới hạn ${s.threads} luồng.`;
+}
+(function pickQuery() { // chọn sẵn một câu hỏi gần ranh giới: nprobe = 1 bỏ sót, nprobe = 3 đủ
+  const save = IV.np; let best = null;
+  for (let y = 60; y < H - 60 && !best; y += 9) for (let x = 120; x < W - 120; x += 9) {
+    IV.q = { x, y }; IV.np = 1; const r1 = ivfState().rec; IV.np = 3; const r3 = ivfState().rec;
+    if (r1 <= 0.6 && r3 === 1) { best = { x, y }; break; } }
+  IV.q = best || { x: 404, y: 196 }; IV.np = save;
+})();
+renderBF(); renderKM(); renderIVF(); renderCX(); renderRES();
+</script>
