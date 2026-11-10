@@ -16,6 +16,7 @@ $(BIN)/python:
 	$(PY) -m venv $(VENV)
 	$(BIN)/pip install -q --upgrade pip
 	$(BIN)/pip install -q -r requirements.txt
+	-$(BIN)/pip install -q unrar-cffi==0.2.2 || echo "Không cài được unrar-cffi, sẽ dùng bsdtar/unar để giải nén"
 
 setup: $(BIN)/python
 
