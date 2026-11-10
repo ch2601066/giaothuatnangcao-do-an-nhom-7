@@ -39,6 +39,7 @@ src/vsearch/figures.py   biểu đồ → results/fig_*.png
 src/vsearch/examples.py  câu hỏi ví dụ → results/examples.json
 src/vsearch/demo.py      demo dòng lệnh
 viz/                     trang trực quan hóa (HTML) và mã xuất GIF
+docs/                    báo cáo (Word, PDF) và slide bảo vệ
 tests/                   kiểm thử
 ```
 
