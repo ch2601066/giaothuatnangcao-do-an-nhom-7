@@ -8,9 +8,9 @@ export OMP_NUM_THREADS := 1
 export OPENBLAS_NUM_THREADS := 1
 export MKL_NUM_THREADS := 1
 
-.PHONY: all setup data bench figures examples viz gifs demo test clean
+.PHONY: all setup data bench friedman figures examples viz gifs demo test clean
 
-all: setup data bench figures examples viz   ## tải dữ liệu, chạy thực nghiệm, vẽ biểu đồ, dựng trang trực quan
+all: setup data bench friedman figures examples viz   ## tải dữ liệu, chạy thực nghiệm, vẽ biểu đồ, dựng trang trực quan
 
 $(BIN)/python:
 	$(PY) -m venv $(VENV)
@@ -46,3 +46,6 @@ test: setup
 
 clean:
 	rm -rf results data/*.npz data/*.pkl
+
+friedman: data                       ## kiểm định Friedman cho 4 cấu hình (vét cạn, IVF nprobe 4/8/16)
+	$(BIN)/python -m vsearch.friedman

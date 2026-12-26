@@ -4,3 +4,4 @@ __pycache__/
 viz/frames/
 viz/s_*.png
 *.log
+.DS_Store

@@ -35,6 +35,7 @@ src/vsearch/data.py      tải và đọc kho VNTC, bỏ bài trùng
 src/vsearch/embed.py     embedding: TF-IDF + SVD (mặc định) hoặc sentence-transformers (tùy chọn)
 src/vsearch/index.py     BruteForce, k-means, IVF
 src/vsearch/bench.py     thực nghiệm + kiểm định Wilcoxon → results/results.json, results.csv
+src/vsearch/friedman.py  kiểm định Friedman cho ≥ 3 cấu hình + hậu kiểm → results/friedman.json, fig_friedman.png
 src/vsearch/figures.py   biểu đồ → results/fig_*.png
 src/vsearch/examples.py  câu hỏi ví dụ → results/examples.json
 src/vsearch/demo.py      demo dòng lệnh
